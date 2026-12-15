@@ -30,18 +30,13 @@ export const siteConfig: SiteConfig = {
 	url: "https://www.sahusuraj.com/",
 };
 
-// All menu links; home/landing is the about page.
+// Navigation links displayed in both the Header and Footer; "/" is the About page.
 export const menuLinks: { path: string; title: string }[] = [
-	{ path: "/cv/", title: "CV" },
+	{ path: "/", title: "About" },
 	{ path: "/research/", title: "Research" },
 	{ path: "/resources/", title: "Resources" },
 	{ path: "/photography/", title: "Photography" },
 ];
-
-/** Links shown in header/footer nav. Never includes home or About; logo is the only link to "/". */
-export const navLinks = menuLinks.filter(
-	(l) => l.path !== "/" && l.title.toLowerCase() !== "about",
-);
 
 // https://expressive-code.com/reference/configuration/
 export const expressiveCodeOptions: AstroExpressiveCodeOptions = {

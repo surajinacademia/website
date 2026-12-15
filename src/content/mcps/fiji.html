@@ -1,0 +1,25 @@
+<p>Ask your AI app to run ImageJ commands in Fiji. In this example, Fiji separates dark particles from the background, counts them and reports the area of each one.</p>
+
+<h3>Install</h3>
+<p>Give your AI agent this GitHub link and ask it to install Fiji / ImageJ MCP.<br />
+<a href="https://github.com/surajinacademia/Fiji_imageJ_mcp">https://github.com/surajinacademia/<wbr />Fiji_imageJ_mcp</a></p>
+
+<h3>Which particles count?</h3>
+<p>Save ImageJ’s <a href="https://imagej.net/ij/images/blobs.gif">blobs.gif</a> in your project folder. The mask shows which pixels Fiji treats as particles.</p>
+<blockquote>“Open blobs.gif in Fiji. Use Otsu’s threshold to make a mask with white particles on black. Show the mask, then measure particles of at least 50 pixels in area. Exclude those touching the edge. Return the count, areas and center coordinates.”</blockquote>
+<div class="mcp-images">
+  <figure>
+    <a href="/posters/examples/fiji_before.png"><img src="/posters/examples/fiji_before.png" width="256" height="254" loading="lazy" alt="Dark blobs on a light background. Some extend past the edges." /></a>
+    <figcaption>Original image</figcaption>
+  </figure>
+  <figure>
+    <a href="/posters/examples/fiji_mask.png"><img src="/posters/examples/fiji_mask.png" width="256" height="254" loading="lazy" alt="White foreground particles in the binary mask, including particles at the edges." /></a>
+    <figcaption>Otsu mask</figcaption>
+  </figure>
+  <figure>
+    <a href="/posters/examples/fiji_counted.png"><img src="/posters/examples/fiji_counted.png" width="800" height="793" loading="lazy" alt="Red dots mark the 43 centers from Fiji’s Results table." /></a>
+    <figcaption>43 particles counted</figcaption>
+  </figure>
+</div>
+<p>Each red dot marks a center from Fiji’s <a href="https://github.com/surajinacademia/Fiji_imageJ_mcp/tree/main/examples/blobs/run">Results table</a>. The slanted particle at the top left is white in the mask but has no dot. The 43 counted particles range from 81 to 902 square pixels.</p>
+<p class="mcp-source">ImageJ’s <a href="https://imagej.net/imaging/particle-analysis">particle analysis guide</a> explains how thresholding affects the count.</p>

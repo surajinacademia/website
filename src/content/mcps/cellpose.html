@@ -1,0 +1,21 @@
+<p>Ask your AI app to run Cellpose on a microscope image. The server saves a mask with a different number for each detected nucleus. You can check the count by overlaying the outlines on the image.</p>
+
+<h3>Install</h3>
+<p>Give your AI agent this GitHub link and ask it to install Cellpose MCP.<br />
+<a href="https://github.com/surajinacademia/cellpose_mcp">https://github.com/surajinacademia/<wbr />cellpose_mcp</a></p>
+
+<h3>Count nuclei in one field</h3>
+<p>Unzip the <a href="https://data.broadinstitute.org/bbbc/BBBC039/images.zip">BBBC039 images (78 MB)</a>. Copy the TIFF whose name starts with IXMtest_A09_s1_ into your project folder. Rename it s01.tif.</p>
+<blockquote>“Use Cellpose’s nuclei model on s01.tif. Use the CPU and the default diameter. Count the nuclei, save the mask as nuclei.tif and show the outlines over the original image.”</blockquote>
+<div class="mcp-images">
+  <figure>
+    <a href="/posters/examples/cellpose_s01_raw.png"><img src="/posters/examples/cellpose_s01_raw.png" width="1392" height="1040" loading="lazy" alt="Bright, closely spaced nuclei on a dark background." /></a>
+    <figcaption>Original image</figcaption>
+  </figure>
+  <figure>
+    <a href="/posters/examples/cellpose_s01_outlined.png"><img src="/posters/examples/cellpose_s01_outlined.png" width="1392" height="1040" loading="lazy" alt="Yellow boundaries from the saved mask trace each detected nucleus." /></a>
+    <figcaption>150 nuclei outlined</figcaption>
+  </figure>
+</div>
+<p>Look for the bright pair near the right edge, halfway down. Neither nucleus has a yellow outline. In the <a href="https://github.com/surajinacademia/cellpose_mcp/blob/main/evaluation/pilot-2026-10/per_image_scores.csv#L57">recorded run</a>, Cellpose matched 149 of 156 annotated nuclei, missed seven and counted one extra object.</p>
+<p class="mcp-source">Image from <a href="https://bbbc.broadinstitute.org/BBBC039">BBBC039v1</a>, Caicedo et al., Broad Bioimage Benchmark Collection (CC0). <a href="https://cellpose.readthedocs.io/en/v3.1.1.1/models.html">Model guide</a></p>

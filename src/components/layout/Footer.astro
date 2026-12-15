@@ -1,5 +1,5 @@
 ---
-import { navLinks, siteConfig } from "@/site.config";
+import { menuLinks, siteConfig } from "@/site.config";
 
 const year = new Date().getFullYear();
 ---
@@ -13,7 +13,7 @@ const year = new Date().getFullYear();
 			>
 				<p id="footer_links" class="sr-only">More on this site</p>
 				{
-					navLinks.map((link) => (
+					menuLinks.map((link) => (
 						<a class="hover:text-link transition duration-300 hover:underline" href={link.path}>
 							{link.title}
 						</a>

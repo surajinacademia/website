@@ -1,0 +1,25 @@
+<p>With saenopy MCP, your AI app can measure how far the collagen around an organoid moves and estimate the forces that caused the movement.</p>
+
+<h3>Install</h3>
+<p>Give your AI agent this GitHub link and ask it to install saenopy MCP.<br />
+<a href="https://github.com/surajinacademia/saenopy_mcp">https://github.com/surajinacademia/<wbr />saenopy_mcp</a></p>
+
+<h3>Measure movement around an organoid</h3>
+<p>Unzip the <a href="https://github.com/rgerum/saenopy/releases/download/v0.7.4/4_OrganoidTFM.zip">sample images (16 MB)</a> in your project folder. Use t6 as the reference. It shows relaxed collagen and comes from a new image series recorded after t50.</p>
+<blockquote>“Measure displacement in the organoid images. Use t6 as the relaxed reference and t50 as the deformed stack. Use 1.444 × 1.444 × 1.976 µm voxels, a 40 µm window, 30 µm spacing, a signal-to-noise threshold of 1.3 and drift correction. Save organoid.saenopy and report the median displacement in µm.”</blockquote>
+<div class="mcp-images">
+  <figure>
+    <a href="/posters/examples/saenopy_raw.png"><img src="/posters/examples/saenopy_raw.png" width="840" height="840" loading="lazy" alt="One optical section of the organoid embedded in collagen." /></a>
+    <figcaption>One slice of the stack</figcaption>
+  </figure>
+  <figure>
+    <a href="/posters/examples/saenopy_displacement_arrows.png"><img src="/posters/examples/saenopy_displacement_arrows.png" width="840" height="840" loading="lazy" alt="Yellow displacement arrows point toward the organoid. Arrows are three times the measured length." /></a>
+    <figcaption>Displacement at 3× scale</figcaption>
+  </figure>
+  <figure>
+    <a href="/posters/examples/saenopy_forces.png"><img src="/posters/examples/saenopy_forces.png" width="840" height="840" loading="lazy" alt="The strongest fitted in-plane force vectors point toward the organoid." /></a>
+    <figcaption>Fitted forces</figcaption>
+  </figure>
+</div>
+<p>The yellow arrows show collagen moving toward the organoid. Across 1,637 measurements, the median displacement was 4.4 µm and the largest was 8.4 µm.</p>
+<p>To get the red arrows, ask for a <a href="https://github.com/surajinacademia/saenopy_mcp#examples">force fit</a> using the <a href="https://saenopy.readthedocs.io/en/latest/3d_tfm/auto_examples/4_OrganoidTFM.html">sample’s collagen properties</a>. The example shows the strongest fitted forces in this plane. The solver reached its 1,400-iteration limit, so convergence is uncertain.</p>

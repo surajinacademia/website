@@ -54,8 +54,8 @@ Draft posts (`draft: true`) are excluded in production but visible in dev.
 
 | Route | Page |
 |-------|------|
-| `/` | About (index.astro) |
-| `/cv/` | CV |
+| `/` | About & CV (index.astro) |
+| `/cv/` | Redirects to `/#cv` |
 | `/research/` | Research |
 | `/resources/` | Artwork tiles for resource collections |
 | `/resources/bag-of-cool-things/` | Science outreach activities, games, and art |
@@ -84,7 +84,7 @@ Draft posts (`draft: true`) are excluded in production but visible in dev.
 
 ### MCP posters
 
-The MCPs page displays the Cellpose and Fiji posters listed in [src/data/pages/resources.ts](src/data/pages/resources.ts). Original PNG previews and PDFs are served from `public/posters/`; their sources are `poster/cellpose_mcp_poster.{png,pdf}` in `cellpose_mcp` and `poster/fiji_mcp_poster.{png,pdf}` in `Fiji_imageJ_mcp`. Keep these exports intact when updating them. Each preview links to the full-size image, with a PDF link below it.
+The [MCPs page](src/pages/resources/%5Bcategory%5D.astro) lists the tutorials in [src/data/pages/resources.ts](src/data/pages/resources.ts). Edit the illustrated examples in [src/content/mcps/](src/content/mcps/). Each preview uses the tutorial's HTML so readers can copy the GitHub link and example prompt. The original figures are in `public/posters/examples/`. Keep each tutorial's single-page PDF and full-size PNG in `public/posters/` in sync with its HTML.
 
 ### Photography
 
@@ -118,7 +118,7 @@ WEBMENTION_PINGBACK=  # optional
 
 ## CV
 
-The `/cv/` page offers only `/cv.pdf`. `public/cv.pdf` is an exact copy of the updated academic CV supplied by the user from the Jobs workspace. Replace this published copy only with a user-provided updated PDF; the build does not copy or compile documents from the private `resume/` folder. The résumé is not published.
+The CV card centered below the biography on the About page (`/#cv`, with `/cv/` redirecting there) offers only `/cv.pdf`. `public/cv.pdf` is an exact copy of the updated academic CV supplied by the user from the Jobs workspace. Replace this published copy only with a user-provided updated PDF; the build does not copy or compile documents from the private `resume/` folder. The résumé is not published.
 
 ## Deployment
 

@@ -12,11 +12,13 @@ import PageLayout from "@/layouts/Base.astro";
 	}}
 >
 	<div class="mx-auto max-w-[1100px]">
-		<h1 class="title mb-6">About</h1>
+		<h1 class="title text-center">About</h1>
 
-		<section aria-label="Introduction" class="mb-16">
-			<div class="grid grid-cols-1 items-center gap-10 md:grid-cols-[minmax(0,380px)_minmax(0,1fr)] md:gap-14 lg:gap-20">
-				<div class="mx-auto w-full max-w-[360px] py-4 sm:max-w-[380px]">
+		<section aria-label="Introduction" class="mb-10">
+			<div
+				class="mx-auto grid max-w-5xl grid-cols-1 items-center gap-8 md:grid-cols-[35%_1fr] md:gap-10 lg:gap-16"
+			>
+				<div class="mx-auto w-full max-w-64 pt-4 md:max-w-[300px]">
 					<figure
 						class="relative mx-auto -rotate-6 border border-gray-200 bg-white p-4 pb-12 shadow-lg transition-transform duration-500 hover:rotate-0 motion-reduce:transition-none sm:p-5 sm:pb-14 dark:border-neutral-800 dark:bg-neutral-900"
 					>
@@ -29,9 +31,12 @@ import PageLayout from "@/layouts/Base.astro";
 							fetchpriority="high"
 						/>
 					</figure>
+					<nav aria-label="Social profiles" class="mt-9">
+						<SocialList />
+					</nav>
 				</div>
 
-				<div class="min-w-0 space-y-5 text-base leading-7">
+				<div class="min-w-0 space-y-5 text-base leading-7 text-pretty md:self-end">
 					<p class="text-global-text">
 						I'm a PhD candidate at the <a
 							class="cactus-link"
@@ -59,53 +64,30 @@ import PageLayout from "@/layouts/Base.astro";
 							href="/research/">Research</a
 						>.
 					</p>
-					<p class="text-global-text">
-						As someone who got into science by watching and reading Carl Sagan, Richard Feynman, and
-						others, I strongly believe that science should be for all and that we should take
-						science outreach as seriously as our usual job. As teachers, I also believe it is our
-						role to make the uncurious curious and invite the skeptic to wonder.
-					</p>
-					<p class="text-global-text">
-						Academia is tough! As someone who often feels lost, mentoring and mutual support are the
-						only way to make academia worth pursuing!
-					</p>
-					<blockquote class="border-link text-link border-l-2 pl-4 italic">
-						<p>
-							"Books! And cleverness! There are more important things — friendship and bravery."
-						</p>
-						<footer class="mt-1 text-sm not-italic">
-							— Hermione Granger, <em>Harry Potter and the Philosopher's Stone</em>
-						</footer>
-					</blockquote>
-					<nav aria-label="Social profiles" class="flex justify-center pt-2 md:justify-start">
-						<SocialList />
-					</nav>
+
+					<a
+						id="cv"
+						aria-label="Academic CV — View PDF in a new tab"
+						class="group mx-auto mt-10 flex max-w-64 scroll-mt-24 flex-col items-center gap-1 rounded-lg border border-black/20 p-5 transition-colors hover:border-black motion-reduce:transition-none dark:border-white/25 dark:hover:border-white"
+						href="/cv.pdf"
+						rel="noopener noreferrer"
+						target="_blank"
+					>
+						<h2 class="text-xl font-semibold">Academic CV</h2>
+						<span class="text-link text-sm group-hover:underline">
+							View PDF <span aria-hidden="true">↗</span>
+						</span>
+					</a>
 				</div>
 			</div>
 		</section>
 
 		<section
-			aria-labelledby="communication-note"
-			class="mb-10 border-t border-gray-200 pt-8 dark:border-neutral-800"
-		>
-			<h2 id="communication-note" class="text-accent-2 mb-3 text-base font-semibold">
-				A Note on Communication
-			</h2>
-			<p class="text-global-text text-sm leading-relaxed italic">
-				I really appreciate your understanding as I navigate my professional landscape with ADHD and
-				OCD. My approach to work and communication may be unique, such as how I prioritize tasks,
-				but I am committed to ensuring that our exchanges are effective and clear. In case I don't
-				get back to you right away, please don't hesitate to send me a reminder. I value your
-				patience and feedback. May the Force be with you!
-			</p>
-		</section>
-
-		<section
 			aria-labelledby="affiliations"
-			class="border-t border-gray-200 pt-10 dark:border-neutral-800"
+			class="border-t border-gray-200 pt-8 text-balance dark:border-neutral-800"
 		>
-			<h2 id="affiliations" class="text-accent-2 mb-6 text-xl font-semibold">Affiliations</h2>
-			<div class="grid grid-cols-1 gap-8 md:grid-cols-3">
+			<h2 id="affiliations" class="mb-6 text-center text-xl font-semibold">Affiliations</h2>
+			<div class="mx-auto grid max-w-sm grid-cols-1 gap-6 lg:max-w-none lg:grid-cols-3">
 				<div class="flex items-start gap-4">
 					<a
 						href="https://www.ucmerced.edu"
@@ -188,5 +170,14 @@ import PageLayout from "@/layouts/Base.astro";
 				</div>
 			</div>
 		</section>
+
+		<blockquote class="text-quote mt-12 text-center text-balance">
+			<p class="italic">
+				"Books! And cleverness! There are more important things — friendship and bravery."
+			</p>
+			<footer class="mt-1 text-sm">
+				— Hermione Granger, <em>Harry Potter and the Philosopher's Stone</em>
+			</footer>
+		</blockquote>
 	</div>
 </PageLayout>

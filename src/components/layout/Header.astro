@@ -1,7 +1,9 @@
 ---
 import Search from "@/components/Search.astro";
 import ThemeToggle from "@/components/ThemeToggle.astro";
-import { navLinks, siteConfig } from "@/site.config";
+import { menuLinks, siteConfig } from "@/site.config";
+
+const pathname = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.url.pathname}/`;
 ---
 
 <header class="group bg-global-bg sticky top-0 z-40 mb-10 flex w-full pt-4" id="main-header">
@@ -23,18 +25,12 @@ import { navLinks, siteConfig } from "@/site.config";
 			id="navigation-menu"
 		>
 			{
-				navLinks.map((link) => {
-					const isActive =
-						Astro.url.pathname === link.path || Astro.url.pathname.startsWith(link.path);
+				menuLinks.map((link) => {
+					const isExact = pathname === link.path;
+					const isActive = link.path === "/" ? isExact : isExact || pathname.startsWith(link.path);
 					return (
 						<a
-							aria-current={
-								Astro.url.pathname === link.path
-									? "page"
-									: isActive
-										? "true"
-										: undefined
-							}
+							aria-current={isExact ? "page" : isActive ? "true" : undefined}
 							class:list={[
 								"group/link py-1 text-sm font-medium whitespace-nowrap transition duration-300 md:py-0",
 								isActive ? "text-accent-2" : "text-global-text hover:text-link",

@@ -1,3 +1,8 @@
+import cellposeTutorial from "@/content/mcps/cellpose.html?raw";
+import cytosimTutorial from "@/content/mcps/cytosim.html?raw";
+import fijiTutorial from "@/content/mcps/fiji.html?raw";
+import saenopyTutorial from "@/content/mcps/saenopy.html?raw";
+
 /** Public resources grouped by what readers can use them for. */
 export interface ResourceItem {
 	href: string;
@@ -6,9 +11,7 @@ export interface ResourceItem {
 	poster?: {
 		image: string;
 		pdf: string;
-		alt: string;
-		width: number;
-		height: number;
+		tutorial: string;
 	};
 }
 
@@ -36,9 +39,17 @@ export const resourcesPage: { categories: ResourceCategory[] } = {
 					poster: {
 						image: "/posters/cellpose-mcp.png",
 						pdf: "/posters/cellpose-mcp.pdf",
-						alt: "Cellpose MCP tutorial: install the server, then ask your AI app to count nuclei in one image, check the outlines, count a folder, and name the nuclei channel, with the outlines and counts each step returned.",
-						width: 2400,
-						height: 3600,
+						tutorial: cellposeTutorial,
+					},
+				},
+				{
+					href: "https://github.com/surajinacademia/cytosim-mcp",
+					title: "Cytosim MCP",
+					description: "Run Cytosim from your AI app to see how molecular motors move filaments.",
+					poster: {
+						image: "/posters/cytosim-mcp.png",
+						pdf: "/posters/cytosim-mcp.pdf",
+						tutorial: cytosimTutorial,
 					},
 				},
 				{
@@ -49,9 +60,7 @@ export const resourcesPage: { categories: ResourceCategory[] } = {
 					poster: {
 						image: "/posters/fiji-mcp.png",
 						pdf: "/posters/fiji-mcp.pdf",
-						alt: "Fiji MCP tutorial: install the server, then ask your AI app to threshold the blobs sample, count and measure the blobs, and return the macro, with the mask, 43-blob count, and measurements each step returned.",
-						width: 2400,
-						height: 3600,
+						tutorial: fijiTutorial,
 					},
 				},
 				{
@@ -62,9 +71,7 @@ export const resourcesPage: { categories: ResourceCategory[] } = {
 					poster: {
 						image: "/posters/saenopy-mcp.png",
 						pdf: "/posters/saenopy-mcp.pdf",
-						alt: "saenopy MCP tutorial: install the server, then ask your AI app to measure how far the gel moved around an organoid, fit the forces, and export the movement, with the movement arrows, force arrows, and a plot of movement against distance.",
-						width: 2400,
-						height: 3600,
+						tutorial: saenopyTutorial,
 					},
 				},
 			],

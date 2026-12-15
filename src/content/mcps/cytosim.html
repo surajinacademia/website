@@ -1,0 +1,25 @@
+<p>Describe the filaments and motors you want to simulate. Cytosim MCP writes the input file, runs Cytosim on your computer and returns a movie and measurements.</p>
+
+<h3>Install</h3>
+<p>Give your AI agent this GitHub link and ask it to install Cytosim MCP.<br />
+<a href="https://github.com/surajinacademia/cytosim-mcp">https://github.com/surajinacademia/<wbr /><span class="whitespace-nowrap">cytosim-mcp</span></a></p>
+
+<h3>How does an actin ring turn into a pinwheel?</h3>
+<p>In the <a href="https://github.com/surajinacademia/cytosim-mcp/blob/main/src/cytosim_mcp/skills/cytosim-physics/examples/pinwheel.cym">built-in example</a>, twelve actin filaments form a ring. One myosin motor links each pair of neighbors. Each filament keeps its length, and both ends are free.</p>
+<blockquote>“Run the 2D pinwheel example for two seconds. Show the movie and check how many motors link two filaments in each frame. Use points.txt to find the mean distance of the plus ends from the origin at the start and end.”</blockquote>
+<div class="mcp-images">
+  <figure>
+    <a href="/posters/examples/pinwheel-0.png"><img src="/posters/examples/pinwheel-0.png" width="720" height="720" loading="lazy" alt="Twelve turquoise filaments surround a ring of gold motors." /></a>
+    <figcaption>0 seconds</figcaption>
+  </figure>
+  <figure>
+    <a href="/posters/examples/pinwheel-1.png"><img src="/posters/examples/pinwheel-1.png" width="720" height="720" loading="lazy" alt="As the motors walk, the pink plus ends of the filaments move inward." /></a>
+    <figcaption>1 second</figcaption>
+  </figure>
+  <figure>
+    <a href="/posters/examples/pinwheel-2.png"><img src="/posters/examples/pinwheel-2.png" width="720" height="720" loading="lazy" alt="The plus ends are close to the motors while the opposite ends fan out." /></a>
+    <figcaption>2 seconds</figcaption>
+  </figure>
+</div>
+<p>In the <a href="https://github.com/surajinacademia/cytosim-mcp/blob/main/docs/images/pinwheel.gif">movie</a>, the turquoise filaments fan out as the gold motors walk. Watch the pink plus ends. Their mean distance from the center falls from 2.16 to 1.24 µm. All 12 motors link two filaments in each of the 51 frames.</p>
+<p class="mcp-source">Frames from the <a href="https://github.com/surajinacademia/cytosim-mcp/blob/main/examples/pinwheel.py">Cytosim MCP example</a>. <a href="https://www.embl.org/training/self-paced-learning/simulating-cytoskeleton-cytosim/">EMBL’s Cytosim tutorial</a></p>

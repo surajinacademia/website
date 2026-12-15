@@ -43,33 +43,31 @@ const meta = {
 					</h2>
 					<p>{item.description}</p>
 					{item.poster && (
-						<figure>
+						<div class="-mt-3 flow-root text-sm">
 							<a
-								href={item.poster.image}
+								class="float-left mr-5 py-1"
+								href={item.poster.pdf}
 								target="_blank"
 								rel="noopener noreferrer"
-								aria-label={`Open full-size ${item.title} poster image (opens in a new tab)`}
 							>
-								<img
-									src={item.poster.image}
-									alt={item.poster.alt}
-									width={item.poster.width}
-									height={item.poster.height}
-									loading="lazy"
-									decoding="async"
-								/>
+								Tutorial (PDF) <span class="sr-only">for {item.title} (opens in a new tab)</span>
 							</a>
-							<figcaption>
+							<details class="group" name="mcp-previews">
+								<summary class="hover:text-link w-fit scroll-mt-24 scroll-mb-32 cursor-pointer list-inside overflow-hidden py-1">
+									<span class="group-open:hidden">Show preview</span>
+									<span class="hidden group-open:inline">Hide preview</span>
+									<span class="sr-only">for {item.title}</span>
+								</summary>
+								<div class="mcp-guide mt-5 clear-both text-base" set:html={item.poster.tutorial} />
 								<a
-									href={item.poster.pdf}
+									href={item.poster.image}
 									target="_blank"
 									rel="noopener noreferrer"
-									aria-label={`View ${item.title} poster PDF (opens in a new tab)`}
 								>
-									View poster (PDF)<span class="sr-only"> (opens in a new tab)</span>
+									Open as image <span class="sr-only">for {item.title} (opens in a new tab)</span>
 								</a>
-							</figcaption>
-						</figure>
+							</details>
+						</div>
 					)}
 				</section>
 			))
@@ -95,3 +93,14 @@ const meta = {
 		)
 	}
 </ReadingLayout>
+
+<script>
+	// Closing a tall preview above this one can move the new control behind the sticky header.
+	for (const preview of document.querySelectorAll<HTMLDetailsElement>('details[name="mcp-previews"]')) {
+		preview.addEventListener("toggle", () => {
+			if (preview.open) {
+				preview.querySelector("summary")?.scrollIntoView({ block: "nearest", behavior: "instant" });
+			}
+		});
+	}
+</script>

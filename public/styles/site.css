@@ -160,6 +160,28 @@ html#site-root body .reading-copy .resource-list > li > p {
 	margin-block: 0.35rem 0;
 }
 
+html#site-root body .reading-copy .mcp-guide {
+	overflow-wrap: anywhere;
+}
+
+html#site-root body .reading-copy .mcp-images {
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: 1fr;
+	gap: 0.75rem;
+	margin-block: 1.25rem;
+}
+
+html#site-root body .reading-copy .mcp-images figure {
+	min-width: 0;
+	margin: 0;
+}
+
+html#site-root body .reading-copy .mcp-guide .mcp-source {
+	font-size: 0.875rem;
+	margin-bottom: 0.5rem;
+}
+
 html#site-root body :where(sup) {
 	font-size: 0.75em;
 	line-height: 0;
