@@ -1,4 +1,6 @@
 ---
+import { Image } from "astro:assets";
+import cells from "@/assets/artwork/network-09-connective-tissue-cells.jpg";
 import vascularNetwork from "@/assets/artwork/vascular-network.jpg";
 import AboutCollage from "@/components/AboutCollage.astro";
 import SocialList from "@/components/SocialList.astro";
@@ -42,9 +44,9 @@ import PageLayout from "@/layouts/Base.astro";
 		</header>
 
 		<section aria-label="Biography" class="biography">
-			<div class="mx-auto w-full max-w-64">
+			<div class="profile">
 				<figure
-					class="portrait -rotate-6 transition-transform duration-500 hover:rotate-0 motion-reduce:transition-none"
+					class="portrait mx-auto max-w-64 -rotate-6 transition-transform duration-500 hover:rotate-0 motion-reduce:transition-none"
 				>
 					<img
 						src="/icons/profile.jpg"
@@ -54,6 +56,7 @@ import PageLayout from "@/layouts/Base.astro";
 						class="block aspect-[4/5] w-full object-cover object-[center_78%]"
 					/>
 				</figure>
+				<Image class="cells" src={cells} alt="" width={900} format="webp" />
 			</div>
 
 			<div class="bio-copy text-base leading-7 text-pretty">
@@ -327,7 +330,44 @@ import PageLayout from "@/layouts/Base.astro";
 		}
 	}
 
+	.cells {
+		--gutter: 1.25rem;
+		width: calc(100% + var(--gutter));
+		max-width: none;
+		height: auto;
+		margin: -2rem 0 0 calc(-1 * var(--gutter));
+		filter: grayscale(1) contrast(2.8);
+		mix-blend-mode: multiply;
+	}
+
+	:global([data-theme="dark"]) .cells {
+		filter: grayscale(1) contrast(2.8) invert(1);
+		mix-blend-mode: screen;
+	}
+
+	@media (min-width: 768px) {
+		.cells {
+			--gutter: 5rem;
+		}
+	}
+
+	@media (min-width: 900px) {
+		.profile {
+			padding-bottom: 1rem;
+		}
+
+		.cells {
+			--gutter: max(5rem, 50cqw - 31rem);
+			width: calc(100% + var(--gutter) + 2rem);
+			max-height: 20rem;
+			object-fit: cover;
+			margin-top: -3rem;
+		}
+	}
+
 	.portrait {
+		position: relative;
+		z-index: 1;
 		padding: 1rem 1rem 3rem;
 		background: #fffcf4;
 		border: 1px solid #dfd8c9;
