@@ -111,10 +111,12 @@ const foliage = await getImage({ src: leaves, format: "webp", quality: 90 });
 		width: min(32rem, 100%);
 		margin: -0.5rem 0 0 auto;
 		pointer-events: none;
+		filter: url(#paper);
 		mix-blend-mode: multiply;
 	}
 
 	:global([data-theme="dark"]) .collage {
+		filter: none;
 		mix-blend-mode: screen;
 	}
 

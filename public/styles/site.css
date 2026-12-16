@@ -74,7 +74,7 @@ html#site-root body h1 {
 }
 
 html#site-root body #blog-hero :where(h1) {
-	font-size: clamp(1.5rem, 1.25rem + 1vw, 1.875rem);
+	font-size: 1.5rem;
 	line-height: 1.3;
 }
 
@@ -116,24 +116,24 @@ html#site-root body .reading-copy li {
 
 html#site-root body .reading-copy h2 {
 	margin-block: 2.25rem 0.75rem;
-	font-size: clamp(1.3rem, 1.15rem + 0.4vw, 1.5rem);
-	font-weight: 600;
+	font-size: 1rem;
+	font-weight: 700;
 	line-height: 1.35;
 	color: var(--site-heading-color);
 }
 
 html#site-root body .reading-copy h3 {
 	margin-block: 1.5rem 0.5rem;
-	font-size: clamp(1.125rem, 1.05rem + 0.25vw, 1.25rem);
-	font-weight: 600;
+	font-size: 1rem;
+	font-weight: 700;
 	line-height: 1.4;
 	color: var(--site-heading-color);
 }
 
 html#site-root body .reading-copy :where(h4, h5, h6) {
 	margin-block: 1.25rem 0.4rem;
-	font-size: 1.05rem;
-	font-weight: 600;
+	font-size: 1rem;
+	font-weight: 700;
 	line-height: 1.45;
 	color: var(--site-heading-color);
 }
@@ -172,8 +172,8 @@ html#site-root body .reading-copy .resource-list > li + li {
 }
 
 html#site-root body .reading-copy .resource-list > li > a {
-	font-size: 1.125rem;
-	font-weight: 600;
+	font-size: 1rem;
+	font-weight: 700;
 }
 
 html#site-root body .reading-copy .resource-list > li > p {
@@ -203,7 +203,7 @@ html#site-root body .reading-copy .mcp-guide .mcp-source {
 }
 
 html#site-root body :where(sup) {
-	font-size: 0.75em;
+	font-size: 0.875rem;
 	line-height: 0;
 	position: relative;
 	top: -0.4em;
@@ -257,7 +257,7 @@ html#site-root body :where(.footnotes, [data-footnotes]) {
 
 html#site-root body .reading-copy :where([data-footnotes] > h2, .footnotes > h2) {
 	margin-top: 0;
-	font-size: 1.125rem;
+	font-size: 1rem;
 	color: var(--site-heading-color);
 }
 

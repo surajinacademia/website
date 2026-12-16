@@ -38,6 +38,18 @@ const {
 		class="animate-fade-in bg-global-bg text-global-text flex min-h-screen w-full flex-col px-5 pt-6 text-base font-normal antialiased transition duration-500 motion-reduce:transition-none md:px-20"
 	>
 		<SkipLink />
+		<svg width="0" height="0" class="absolute" aria-hidden="true">
+			<defs>
+				<!-- Map grayscale scan intensity to ink opacity, preserving transparent areas. -->
+				<filter id="ink" color-interpolation-filters="sRGB">
+					<feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1 0 0 1 0" />
+				</filter>
+				<!-- Clear near-white paper while keeping colored illustration details. -->
+				<filter id="paper" color-interpolation-filters="sRGB">
+					<feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -3 -3 -3 8.6 0" />
+				</filter>
+			</defs>
+		</svg>
 		<Header fixedDark={fixedDark} />
 		<main class="pb-8" data-pagefind-body={searchable || undefined} id="main">
 			<slot />

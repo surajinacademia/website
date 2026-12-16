@@ -17,7 +17,7 @@ const meta = {
 
 <PageLayout meta={meta} searchable>
 	<section aria-labelledby="resources-title" class="resources-page mx-auto max-w-[1100px]">
-		<h1 class="ruled-heading mb-10 text-3xl" id="resources-title">Resources</h1>
+		<h1 class="ruled-heading mb-10 text-2xl" id="resources-title">Resources</h1>
 		<div class="resource-grid">
 			{
 				tiles.map((category, index) => {
@@ -83,7 +83,10 @@ const meta = {
 	.category-image {
 		position: absolute;
 		inset: 0;
-		background: color-mix(in srgb, var(--color-global-text) 5%, transparent);
+	}
+	/* Keep the white paint inside Mondrian's diamond, excluding the mounting paper. */
+	.category-image img[src$="mcps-mondrian-lozenge.webp"] {
+		clip-path: polygon(50% 3.5%, 96.5% 50%, 50% 96.5%, 3.5% 50%);
 	}
 	.category-image img {
 		display: block;
@@ -103,8 +106,8 @@ const meta = {
 		padding: 1.5rem;
 		color: #fff;
 		background: rgb(0 0 0 / 60%);
-		font-size: clamp(1.4rem, 1.1rem + 0.7vw, 1.85rem);
-		font-weight: 600;
+		font-size: 1.5rem;
+		font-weight: 700;
 		line-height: 1.35;
 		text-wrap: balance;
 		opacity: 1;
@@ -139,7 +142,7 @@ const meta = {
 		left: 0;
 		margin: 0;
 		padding: 1.5rem 0.65rem 0.55rem;
-		font-size: 0.65rem;
+		font-size: 0.875rem;
 		line-height: 1.4;
 		text-align: right;
 		color: #fff;

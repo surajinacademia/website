@@ -17,7 +17,7 @@ const pathname = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astr
 		<div class="shrink-0">
 			<a
 				aria-current={Astro.url.pathname === "/" ? "page" : false}
-				class="text-accent-2 text-lg font-bold tracking-wider whitespace-nowrap uppercase sm:text-xl"
+				class="text-accent-2 text-base font-bold tracking-wider whitespace-nowrap uppercase"
 				href="/"
 			>
 				<span class="header-label">{siteConfig.title}</span>

@@ -18,7 +18,7 @@ import PageLayout from "@/layouts/Base.astro";
 	<div class="about mx-auto max-w-[1100px]">
 		<header class="opening">
 			<div>
-				<h1 class="mb-4 text-3xl">About</h1>
+				<h1 class="mb-4 text-2xl">About</h1>
 				<p class="text-global-text">
 					I am a PhD candidate in the <a
 						class="cactus-link whitespace-nowrap"
@@ -97,7 +97,7 @@ import PageLayout from "@/layouts/Base.astro";
 		</nav>
 
 		<section class="cv-section text-center" aria-labelledby="cv">
-			<h2 class="text-2xl">
+			<h2 class="text-base">
 				<a
 					id="cv"
 					aria-label="Curriculum Vitae — View PDF in a new tab"
@@ -112,18 +112,18 @@ import PageLayout from "@/layouts/Base.astro";
 		</section>
 
 		<section aria-labelledby="affiliations">
-			<h2 id="affiliations" class="ruled-heading mb-7 text-2xl">Affiliations</h2>
+			<h2 id="affiliations" class="ruled-heading mb-7 text-base font-bold">Affiliations</h2>
 			<div class="mx-auto grid max-w-sm gap-6 lg:max-w-none lg:grid-cols-3">
 				<div class="affiliation">
 					<a
 						href="https://www.ucmerced.edu"
 						target="_blank"
 						rel="noopener"
-						class="flex h-12 w-12 shrink-0 items-center justify-center rounded-md border border-gray-200 bg-white p-1.5 dark:border-neutral-800"
+						class="flex h-12 w-12 shrink-0 items-center justify-center p-1.5"
 					>
 						<img src="/icons/ucmerced.webp" alt="UC Merced" class="h-full w-full object-contain" />
 					</a>
-					<p class="font-semibold text-balance">
+					<p class="font-bold text-balance">
 						<a
 							class="text-accent-2 hover:text-link transition-colors hover:underline"
 							href="https://www.ucmerced.edu"
@@ -153,11 +153,11 @@ import PageLayout from "@/layouts/Base.astro";
 						href="https://cemb.upenn.edu"
 						target="_blank"
 						rel="noopener"
-						class="flex h-12 w-12 shrink-0 items-center justify-center rounded-md border border-gray-200 bg-white p-1.5 dark:border-neutral-800"
+						class="flex h-12 w-12 shrink-0 items-center justify-center p-1.5"
 					>
 						<img src="/icons/cemb.png" alt="CEMB" class="h-full w-full object-contain" />
 					</a>
-					<p class="font-semibold text-balance">
+					<p class="font-bold text-balance">
 						<a
 							class="text-accent-2 hover:text-link transition-colors hover:underline"
 							href="https://cemb.upenn.edu"
@@ -173,11 +173,11 @@ import PageLayout from "@/layouts/Base.astro";
 						href="https://ccbm.ucmerced.edu"
 						target="_blank"
 						rel="noopener"
-						class="flex h-12 w-12 shrink-0 items-center justify-center rounded-md border border-gray-200 bg-white p-1.5 dark:border-neutral-800"
+						class="flex h-12 w-12 shrink-0 items-center justify-center p-1.5"
 					>
 						<img src="/icons/ccbm.png" alt="CCBM" class="h-full w-full object-contain" />
 					</a>
-					<p class="font-semibold text-balance">
+					<p class="font-bold text-balance">
 						<a
 							class="text-accent-2 hover:text-link transition-colors hover:underline"
 							href="https://ccbm.ucmerced.edu"
@@ -252,13 +252,14 @@ import PageLayout from "@/layouts/Base.astro";
 		object-fit: cover;
 		object-position: left bottom;
 		opacity: 0.8;
+		filter: url(#paper);
 		mask-image: linear-gradient(to right, black 74%, transparent);
 		mix-blend-mode: multiply;
 		pointer-events: none;
 	}
 
 	:global([data-theme="dark"]) .vessels {
-		filter: invert(1) hue-rotate(180deg);
+		filter: url(#paper) invert(1) hue-rotate(180deg);
 		mix-blend-mode: screen;
 	}
 
@@ -341,12 +342,12 @@ import PageLayout from "@/layouts/Base.astro";
 		max-width: none;
 		height: auto;
 		margin: -2rem 0 0 calc(-1 * var(--gutter));
-		filter: grayscale(1) contrast(2.8);
+		filter: grayscale(1) contrast(2.8) url(#ink);
 		mix-blend-mode: multiply;
 	}
 
 	:global([data-theme="dark"]) .cells {
-		filter: grayscale(1) contrast(2.8) invert(1);
+		filter: grayscale(1) contrast(2.8) url(#ink) invert(1);
 		mix-blend-mode: screen;
 	}
 
@@ -386,7 +387,7 @@ import PageLayout from "@/layouts/Base.astro";
 
 	#cv {
 		font:
-			italic 700 1.5rem/1.2 "CMU Serif Bold Italic",
+			italic 700 1rem/1.2 "CMU Serif Bold Italic",
 			var(--site-heading);
 		letter-spacing: 0.06em;
 	}
@@ -397,6 +398,10 @@ import PageLayout from "@/layouts/Base.astro";
 		gap: 0.25rem 1rem;
 		align-items: start;
 		line-height: 1.375;
+	}
+
+	.affiliation img {
+		filter: url(#paper);
 	}
 
 	.affiliation > a {
@@ -416,6 +421,6 @@ import PageLayout from "@/layouts/Base.astro";
 
 	blockquote p {
 		font-family: var(--site-heading);
-		font-size: 1.125rem;
+		font-size: 1rem;
 	}
 </style>

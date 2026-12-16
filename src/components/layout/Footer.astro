@@ -18,7 +18,7 @@ const print = path ? (prints[path] ?? capillaries) : null;
 
 <footer class:list={["relative -mx-5 mt-auto px-5 md:-mx-20 md:px-20", { illustrated: print }]}>
 	<div class="credits mx-auto max-w-[1100px] border-t border-gray-200 py-6 dark:border-neutral-800">
-		<p class="text-global-text text-center text-xs">
+		<p class="text-global-text text-center text-sm">
 			&copy; {year}
 			{siteConfig.author}. Built with Astro; design based on the
 			<a
@@ -72,14 +72,14 @@ const print = path ? (prints[path] ?? capillaries) : null;
 			height: var(--print-height);
 			object-fit: cover;
 			object-position: left top;
-			filter: var(--ink);
+			filter: var(--ink) url(#ink);
 			mix-blend-mode: multiply;
 			opacity: 0.65;
 			pointer-events: none;
 		}
 
 		.leaves {
-			--ink: invert(1) contrast(1.3);
+			--ink: grayscale(1) invert(1) contrast(1.3);
 			bottom: -2%;
 			clip-path: inset(2% 0 0 2%);
 		}
@@ -90,7 +90,7 @@ const print = path ? (prints[path] ?? capillaries) : null;
 
 		:global([data-theme="dark"]) .print {
 			mix-blend-mode: screen;
-			filter: var(--ink) invert(1);
+			filter: var(--ink) url(#ink) invert(1);
 		}
 	}
 

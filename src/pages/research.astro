@@ -11,7 +11,7 @@ const meta = {
 
 <PageLayout meta={meta} searchable>
 	<section class="research mx-auto max-w-[1100px]" aria-labelledby="research-title">
-		<h1 id="research-title" class="ruled-heading mb-10 text-3xl">Research</h1>
+		<h1 id="research-title" class="ruled-heading mb-10 text-2xl">Research</h1>
 		{
 			researchPage.sections.map((section) => (
 				<details id={section.id} class="topic">
@@ -41,7 +41,7 @@ const meta = {
 					<div class="projects">
 						{section.projects.map((project) => (
 							<article>
-								<h3 class="mb-4 text-lg font-semibold">{project.title}</h3>
+								<h3 class="mb-4 text-base font-bold">{project.title}</h3>
 								<div>
 									{project.media?.map((media) =>
 										media.kind === "video" ? (
@@ -350,7 +350,7 @@ const meta = {
 	.title-line {
 		color: var(--color-accent-2);
 		font:
-			700 clamp(1.5rem, 2.5vw, 1.875rem)/1.15 "CMU Serif",
+			700 1.5rem/1.15 "CMU Serif",
 			Georgia,
 			serif;
 		text-wrap: balance;
@@ -358,6 +358,14 @@ const meta = {
 
 	.projects > article:first-child {
 		padding-top: 1.75rem;
+	}
+
+	#macromolecular-crowding article img {
+		filter: url(#paper);
+	}
+
+	:global([data-theme="dark"]) #pattern-formation article img {
+		filter: invert(1) hue-rotate(180deg);
 	}
 
 	article + article {
@@ -397,6 +405,12 @@ const meta = {
 			transform: translateX(0) scale(0.666667);
 		}
 
+		/* Keep the lettering at title size when the cover shrinks. */
+		.topic[open] .title-line {
+			max-width: 64%;
+			transform: scale(1.5);
+		}
+
 		.projects > article:first-child {
 			padding-top: 0;
 		}
@@ -407,6 +421,10 @@ const meta = {
 			transition:
 				transform var(--slide),
 				border-color 160ms;
+		}
+
+		.title-line {
+			transition: transform var(--slide);
 		}
 
 		/* Keep the native disclosure visible until the closing slide finishes. */

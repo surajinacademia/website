@@ -82,7 +82,7 @@
 	}
 
 	.title {
-		@apply text-accent-2 pt-2 pb-6 text-2xl font-semibold tracking-tight sm:text-3xl;
+		@apply text-accent-2 pt-2 pb-6 text-2xl font-bold tracking-tight;
 	}
 
 	.tap-highlight-transparent {
