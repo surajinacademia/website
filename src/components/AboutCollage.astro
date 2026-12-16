@@ -1,0 +1,128 @@
+---
+import { getImage } from "astro:assets";
+import computer from "@/assets/artwork/Gemini_Generated_Image_05aab3d7.png";
+import leaves from "@/assets/artwork/Gemini_Generated_Image_a56b69e2.png";
+import graph from "@/assets/artwork/playfair-line-graph-1786.jpg";
+
+const mac = await getImage({ src: computer, width: 560, format: "webp", quality: 94 });
+const foliage = await getImage({ src: leaves, format: "webp", quality: 90 });
+---
+
+<svg
+	class="collage"
+	viewBox="0 0 570 310"
+	role="img"
+	aria-label="A vintage computer framed by leaves and William Playfair’s 1786 line graph"
+>
+	<defs>
+		<image id="leaf-sheet" href={foliage.src} width={leaves.width} height={leaves.height} />
+	</defs>
+
+	<image
+		href={graph.src}
+		x="222"
+		y="44"
+		width="308"
+		height="217"
+		transform="rotate(6 376 152)"
+		class="paper"
+	/>
+
+	<!-- Each viewBox frames a different leaf on the original transparent sheet. -->
+	<svg
+		x="14"
+		y="80"
+		width="94"
+		height="126"
+		viewBox="131 1152 335 438"
+		transform="rotate(-53 61 143)"
+	>
+		<use href="#leaf-sheet"></use>
+	</svg>
+	<svg
+		x="294"
+		y="176"
+		width="115"
+		height="110"
+		viewBox="142 661 422 394"
+		transform="rotate(63 351 231)"
+	>
+		<use href="#leaf-sheet"></use>
+	</svg>
+	<svg
+		x="94"
+		y="173"
+		width="76"
+		height="148"
+		viewBox="620 1674 222 358"
+		transform="rotate(-112 132 247)"
+	>
+		<use href="#leaf-sheet"></use>
+	</svg>
+	<svg
+		x="26"
+		y="30"
+		width="168"
+		height="158"
+		viewBox="738 605 497 461"
+		transform="rotate(-31 110 109)"
+	>
+		<use href="#leaf-sheet"></use>
+	</svg>
+	<svg
+		x="167"
+		y="26"
+		width="125"
+		height="190"
+		viewBox="612 1170 279 422"
+		transform="rotate(15 229 121)"
+	>
+		<use href="#leaf-sheet"></use>
+	</svg>
+	<svg
+		x="47"
+		y="123"
+		width="88"
+		height="130"
+		viewBox="160 1708 222 315"
+		transform="rotate(-67 91 188)"
+	>
+		<use href="#leaf-sheet"></use>
+	</svg>
+	<svg
+		x="253"
+		y="168"
+		width="74"
+		height="149"
+		viewBox="1085 1702 151 331"
+		transform="rotate(64 290 242)"
+	>
+		<use href="#leaf-sheet"></use>
+	</svg>
+
+	<svg x="93" y="93" width="193" height="201" viewBox="82 440 1500 1565" class="paper">
+		<image href={mac.src} width={computer.width} height={computer.height} />
+	</svg>
+</svg>
+
+<style>
+	.collage {
+		display: block;
+		width: min(32rem, 100%);
+		margin: -0.5rem 0 0 auto;
+		pointer-events: none;
+		mix-blend-mode: multiply;
+	}
+
+	:global([data-theme="dark"]) .collage {
+		mix-blend-mode: screen;
+	}
+
+	:global([data-theme="dark"]) .collage > svg:not(.paper) {
+		filter: brightness(1.65);
+	}
+
+	:global([data-theme="dark"]) .paper {
+		filter: invert(1) hue-rotate(180deg) brightness(1.8);
+	}
+</style>

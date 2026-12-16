@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import { researchPage } from "@/data/pages/research";
 import PageLayout from "@/layouts/Base.astro";
 
@@ -9,283 +10,427 @@ const meta = {
 ---
 
 <PageLayout meta={meta} searchable>
-	<section aria-labelledby="research-title" class="mx-auto max-w-[1100px] [&_p]:text-justify">
-		<h1 class="sr-only" id="research-title">Research</h1>
-
-		<div class="space-y-36 sm:space-y-48">
-			{
-				researchPage.sections.map((section) => (
-					<section>
-						{section.title && (
-							<h2 class="research-group-heading mb-14 border-b border-gray-200 pb-4 text-2xl font-semibold tracking-tight sm:mb-16 sm:text-3xl dark:border-white/20">
-								{section.title}
-							</h2>
-						)}
-
-						<div class="space-y-28 sm:space-y-36">
-							{section.groups.map((group) => (
-								<div>
-									{group.title && (
-										<h2 class="research-group-heading mb-14 border-b border-gray-200 pb-4 text-2xl font-semibold tracking-tight sm:mb-16 sm:text-3xl dark:border-white/20">
-											{group.title}
-										</h2>
+	<section class="research mx-auto max-w-[1100px]" aria-labelledby="research-title">
+		<h1 id="research-title" class="ruled-heading mb-10 text-3xl">Research</h1>
+		{
+			researchPage.sections.map((section) => (
+				<details id={section.id} class="topic">
+					<summary>
+						<h2>
+							{typeof section.artwork === "string" ? (
+								<picture class="illustration">
+									{section.still && (
+										<source media="(prefers-reduced-motion: reduce)" srcset={section.still} />
 									)}
-
-									<div class="space-y-20 sm:space-y-24">
-										{group.projects.map((project) => (
-											<article class="research-topic min-w-0">
-												{project.title !== group.title && (
-													<h3 class="mb-6 text-lg font-semibold tracking-tight sm:mb-8">
-														{project.title}
-													</h3>
-												)}
-
-												<div
-													class:list={[
-														"grid items-start gap-8",
-														{
-															"min-[860px]:grid-cols-[420px_minmax(0,1fr)] min-[860px]:gap-10 lg:gap-12":
-																project.media?.length,
-														},
-													]}
-												>
-													{project.media && (
-														<div class="research-media mx-auto grid w-full max-w-[420px] min-w-0 gap-6 min-[860px]:mx-0">
-															{project.media.map((media) =>
-																media.kind === "video" ? (
-																	<video
-																		aria-label={project.title}
-																		class="h-auto w-full"
-																		controls
-																		data-research-video
-																		height={media.height}
-																		loop
-																		muted
-																		playsinline
-																		poster={media.poster}
-																		preload="none"
-																		width={media.width}
-																	>
-																		<source src={media.src} type="video/mp4" />
-																		Your browser does not support the video tag.
-																	</video>
-																) : (
-																	<a
-																		aria-label={"Open full-resolution " + media.alt}
-																		class="block min-w-0"
-																		href={media.src}
-																		rel="noopener"
-																		target="_blank"
-																	>
-																		<img
-																			alt={media.alt}
-																			class="h-auto w-full object-contain"
-																			decoding="async"
-																			height={media.height}
-																			loading="lazy"
-																			src={media.src}
-																			width={media.width}
-																		/>
-																	</a>
-																),
-															)}
-														</div>
-													)}
-
-													<div class="research-text min-w-0">
-														<div class="prose prose-base prose-cactus max-w-none">
-															<p>
-																{project.abstractLink?.label
-																	? (project.summary ?? project.abstract)
-																			.split(project.abstractLink.label)
-																			.map((part, index) => (
-																				<>
-																					{index > 0 && project.abstractLink && (
-																						<a
-																							class="cactus-link"
-																							href={project.abstractLink.url}
-																							rel="noopener"
-																							target="_blank"
-																						>
-																							{project.abstractLink.label}
-																						</a>
-																					)}
-																					{part}
-																				</>
-																			))
-																	: (project.summary ?? project.abstract)}
-																{project.experimentalVideoCredit && (
-																	<>
-																		{" "}
-																		Experimental video:{" "}
-																		<a
-																			class="cactus-link"
-																			href={project.experimentalVideoCredit.url}
-																			rel="noopener"
-																			target="_blank"
-																		>
-																			{project.experimentalVideoCredit.label}
-																		</a>
-																		{"."}
-																	</>
-																)}
-																{project.mediaCredit && (
-																	<>
-																		{" "}
-																		{project.mediaCredit.prefix}{" "}
-																		<a
-																			class="cactus-link"
-																			href={project.mediaCredit.url}
-																			rel="noopener"
-																			target="_blank"
-																		>
-																			{project.mediaCredit.label}
-																		</a>
-																		{"."}
-																	</>
-																)}
-															</p>
-														</div>
-														{project.publication && (
-															<div class="publication-entry relative mt-10 min-h-20 pl-20 text-base leading-relaxed sm:pl-24">
-																<div class="min-w-0">
-																	<cite class="block not-italic">
-																		<a
-																			class="font-bold hover:underline"
-																			href={project.publication.url}
-																			rel="noopener"
-																			target="_blank"
-																		>
-																			{project.publication.title}
-																		</a>
-																	</cite>
-																	<div class="flex flex-wrap gap-x-1">
-																		{project.publication.authors.map((author, index, authors) => (
-																			<span class:list={{ "font-bold": author.highlight }}>
-																				{author.name + (index < authors.length - 1 ? "," : "")}
-																			</span>
-																		))}
-																	</div>
-																	<div>
-																		<em>{project.publication.journal + ","}</em>{" "}
-																		{project.publication.date}
-																	</div>
-																	<div>
-																		<details>
-																			<summary class="publication-action absolute top-0 left-0 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-																				ABS
-																			</summary>
-																			<p class="mt-5 leading-relaxed">{project.abstract}</p>
-																		</details>
-																		<a
-																			class="publication-action absolute top-12 left-0"
-																			href={project.publication.url}
-																			rel="noopener"
-																			target="_blank"
-																		>
-																			HTML
-																		</a>
-																	</div>
-																</div>
-															</div>
-														)}
-													</div>
-												</div>
-											</article>
-										))}
-									</div>
+									<img src={section.artwork} alt="" loading="lazy" />
+								</picture>
+							) : (
+								<Image
+									src={section.artwork}
+									alt=""
+									loading="eager"
+									width={1350}
+									format="webp"
+									quality={88}
+									class="illustration"
+								/>
+							)}
+							<span class="title-line">{section.title}</span>
+						</h2>
+					</summary>
+					<div class="projects">
+						{section.projects.map((project) => (
+							<article>
+								<h3 class="mb-4 text-lg font-semibold">{project.title}</h3>
+								<div>
+									{project.media?.map((media) =>
+										media.kind === "video" ? (
+											<video
+												aria-label={project.title}
+												controls
+												height={media.height}
+												loop
+												muted
+												playsinline
+												poster={media.poster}
+												preload="none"
+												width={media.width}
+											>
+												<source src={media.src} type="video/mp4" />
+												Your browser does not support the video tag.
+											</video>
+										) : (
+											<a
+												aria-label={"Open full-resolution " + media.alt}
+												class="block min-w-0"
+												href={media.src}
+												rel="noopener"
+												target="_blank"
+											>
+												<img
+													alt={media.alt}
+													class="h-auto w-full"
+													decoding="async"
+													height={media.height}
+													loading="lazy"
+													src={media.src}
+													width={media.width}
+												/>
+											</a>
+										),
+									)}
 								</div>
-							))}
-						</div>
-					</section>
-				))
-			}
-		</div>
+								{project.mediaCredit && (
+									<p class="mt-2 text-sm text-balance">
+										{project.mediaCredit.prefix}{" "}
+										<a
+											class="cactus-link"
+											href={project.mediaCredit.url}
+											rel="noopener"
+											target="_blank"
+										>
+											{project.mediaCredit.label}.
+										</a>
+									</p>
+								)}
+								<p class="mt-4 leading-7">
+									{project.abstractLink
+										? project.abstract.split(project.abstractLink.label).map((part, index) => (
+												<>
+													{index > 0 && project.abstractLink && (
+														<a
+															class="cactus-link"
+															href={project.abstractLink.url}
+															rel="noopener"
+															target="_blank"
+														>
+															{project.abstractLink.label}
+														</a>
+													)}
+													{part}
+												</>
+											))
+										: (project.summary ?? project.abstract)}
+								</p>
+								{project.publication && (
+									<div class="mt-5 leading-relaxed">
+										<cite class="block not-italic">
+											<a
+												class="cactus-link"
+												href={project.publication.url}
+												rel="noopener"
+												target="_blank"
+											>
+												{project.publication.title}
+											</a>
+										</cite>
+										<p class="text-sm">
+											{project.publication.authors.map((author, index, authors) => (
+												<span class:list={{ "font-bold": author.highlight }}>
+													{author.name + (index < authors.length - 1 ? ", " : "")}
+												</span>
+											))}
+											<br />
+											<em>{project.publication.journal}</em>, {project.publication.date}
+										</p>
+										{project.summary && (
+											<details class="mt-2">
+												<summary class="text-link w-fit cursor-pointer text-sm">Abstract</summary>
+												<p class="mt-2 leading-7">{project.abstract}</p>
+											</details>
+										)}
+									</div>
+								)}
+							</article>
+						))}
+						{section.coverCredit && (
+							<p class="mt-5 text-sm">
+								{section.still ? "Cover animation by " : "Cover illustration from "}
+								<a
+									class="cactus-link"
+									href={section.coverCredit.url}
+									rel="noopener"
+									target="_blank"
+								>
+									{section.coverCredit.label}
+								</a>
+							</p>
+						)}
+					</div>
+				</details>
+			))
+		}
 
-		<p class="mt-20 text-sm leading-relaxed opacity-75">
+		<p class="mt-12 text-center text-sm leading-relaxed">
 			For a complete list of publications, visit my
-			<a class="cactus-link" href={researchPage.scholarUrl} rel="noopener" target="_blank">
-				Google Scholar profile
-			</a>.
+			<a class="cactus-link" href={researchPage.scholarUrl} rel="noopener" target="_blank"
+				>Google Scholar profile</a
+			>.
 		</p>
 	</section>
 </PageLayout>
 
 <script>
-	const videos = document.querySelectorAll<HTMLVideoElement>("video[data-research-video]");
-	const visibleVideos = new Set<HTMLVideoElement>();
-	const userPaused = new WeakSet<HTMLVideoElement>();
-	const automaticallyPaused = new WeakSet<HTMLVideoElement>();
 	const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+	const visibleVideos = new Set<HTMLVideoElement>();
+	const pausedByReader = new WeakSet<HTMLVideoElement>();
 
 	function updatePlayback(video: HTMLVideoElement) {
 		if (document.hidden || !visibleVideos.has(video)) {
-			if (!video.paused) {
-				automaticallyPaused.add(video);
-				video.pause();
-			}
-		} else if (!userPaused.has(video) && !reducedMotion.matches) {
-			video.play().catch(() => {
-				// Native controls remain available if the browser blocks autoplay.
+			video.pause();
+		} else if (!pausedByReader.has(video) && !reducedMotion.matches) {
+			video.play().catch((error: DOMException) => {
+				// The native play button still works if autoplay is blocked or opening was interrupted.
+				if (error.name !== "NotAllowedError" && error.name !== "AbortError") throw error;
 			});
 		}
 	}
 
-	const preloadObserver = new IntersectionObserver(
-		(entries, observer) => {
-			for (const entry of entries) {
-				if (entry.isIntersecting) {
-					(entry.target as HTMLVideoElement).preload = "auto";
-					observer.unobserve(entry.target);
-				}
-			}
-		},
-		{ rootMargin: "400px 0px" },
-	);
-
-	const playbackObserver = new IntersectionObserver((entries) => {
+	const observer = new IntersectionObserver((entries) => {
 		for (const entry of entries) {
 			const video = entry.target as HTMLVideoElement;
-			if (entry.isIntersecting) visibleVideos.add(video);
+			if (entry.isIntersecting && video.closest("details")?.open) visibleVideos.add(video);
 			else visibleVideos.delete(video);
 			updatePlayback(video);
 		}
 	});
 
-	for (const video of videos) {
-		video.addEventListener("pause", () => {
-			if (!automaticallyPaused.delete(video)) userPaused.add(video);
+	for (const topic of document.querySelectorAll<HTMLDetailsElement>(".topic")) {
+		const videos = topic.querySelectorAll("video");
+		for (const video of videos) {
+			video.addEventListener("pause", () => {
+				if (visibleVideos.has(video) && !document.hidden) pausedByReader.add(video);
+			});
+			video.addEventListener("play", () => pausedByReader.delete(video));
+		}
+		topic.addEventListener("toggle", () => {
+			for (const video of videos) {
+				if (topic.open) {
+					observer.observe(video);
+				} else {
+					observer.unobserve(video);
+					visibleVideos.delete(video);
+					video.pause();
+				}
+			}
+			// Keep a sticky cover in view when the reader closes a long project.
+			const top = topic.getBoundingClientRect().top;
+			if (topic.open ? top > window.innerHeight * 0.5 : top < 0) {
+				topic.scrollIntoView({
+					block: "start",
+					behavior: reducedMotion.matches ? "instant" : "smooth",
+				});
+			}
 		});
-		video.addEventListener("play", () => userPaused.delete(video));
-		preloadObserver.observe(video);
-		playbackObserver.observe(video);
 	}
 
-	document.addEventListener("visibilitychange", () => {
-		for (const video of videos) updatePlayback(video);
-	});
+	document.addEventListener("visibilitychange", () => visibleVideos.forEach(updatePlayback));
 </script>
 
 <style>
-	.publication-action {
-		display: inline-flex;
-		min-width: 4rem;
-		min-height: 2rem;
+	@font-face {
+		font-family: "CMU Serif";
+		src: url("/fonts/cmu-serif-bold.woff2") format("woff2");
+		font-weight: 700;
+		font-display: swap;
+	}
+
+	.topic {
+		--slide: 680ms cubic-bezier(0.32, 0, 0.12, 1);
+		scroll-margin-top: 6rem;
+	}
+
+	.topic + .topic {
+		margin-top: clamp(2rem, 4vw, 3.5rem);
+	}
+
+	.topic > summary {
+		display: block;
+		position: relative;
+		width: min(100%, 41.25rem);
+		margin-inline: auto;
+		border: 3px double var(--rule);
+		cursor: pointer;
+		list-style: none;
+	}
+
+	.topic > summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.topic > summary::after {
+		content: "+";
+		position: absolute;
+		top: 0.6rem;
+		right: 0.8rem;
+		font: 1.5rem/1 var(--site-body);
+		color: var(--color-link);
+		z-index: 1;
+	}
+
+	.topic[open] > summary::after {
+		content: "−";
+	}
+
+	.topic > summary:hover,
+	.topic > summary:focus-visible {
+		border-color: var(--color-link);
+	}
+
+	h2 {
+		display: grid;
+		isolation: isolate;
+		justify-items: center;
 		align-items: center;
-		justify-content: center;
-		border: 1px solid currentColor;
-		border-radius: 2px;
-		padding: 0.25rem 0.75rem;
-		font-size: 0.75rem;
-		line-height: 1.5;
+		position: relative;
+		min-height: min(85vw, clamp(21rem, 37.5vw, 25.5rem));
+		padding: 1.5rem 0.75rem;
+		overflow: hidden;
+		text-align: center;
 	}
 
-	.publication-action:hover {
-		text-decoration: underline;
+	.illustration {
+		position: absolute;
+		z-index: -1;
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
 	}
 
-	.publication-action:focus-visible {
-		outline: 2px solid currentColor;
-		outline-offset: 3px;
+	#self-organization .illustration {
+		transform: translateY(3%) scale(1.42);
+	}
+
+	picture img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	#cell-ecm-mechanics .title-line,
+	#cell-ecm-mechanics > summary::after {
+		color: #fff;
+	}
+
+	#cell-ecm-mechanics picture img {
+		filter: brightness(0.73);
+	}
+
+	#macromolecular-crowding picture img {
+		filter: contrast(0.54) brightness(1.35);
+	}
+
+	:global([data-theme="dark"]) #macromolecular-crowding picture img {
+		filter: brightness(0.52);
+	}
+
+	/* Adjust the ink across each illustration so the title needs no backing. */
+	#pattern-formation .illustration {
+		height: 92%;
+		filter: contrast(0.31) sepia(0.36);
+	}
+
+	#collective-dynamics .illustration {
+		height: 90%;
+		filter: contrast(0.65) brightness(1.25) saturate(1.32);
+	}
+
+	:global([data-theme="dark"]) #self-organization .illustration {
+		filter: brightness(0.53) saturate(1.38);
+	}
+
+	:global([data-theme="dark"]) #pattern-formation .illustration {
+		filter: invert(1) brightness(0.57);
+	}
+
+	:global([data-theme="dark"]) #collective-dynamics .illustration {
+		filter: brightness(0.72);
+	}
+
+	.title-line {
+		color: var(--color-accent-2);
+		font:
+			700 clamp(1.5rem, 2.5vw, 1.875rem)/1.15 "CMU Serif",
+			Georgia,
+			serif;
+		text-wrap: balance;
+	}
+
+	.projects > article:first-child {
+		padding-top: 1.75rem;
+	}
+
+	article + article {
+		margin-top: 2.5rem;
+		padding-top: 2.5rem;
+		border-top: 1px solid var(--rule);
+	}
+
+	video {
+		width: 100%;
+		max-height: 24rem;
+		object-fit: contain;
+		background: #000;
+	}
+
+	@media (min-width: 860px) {
+		.topic {
+			display: grid;
+			grid-template-columns: 40% minmax(0, 1fr);
+			column-gap: 5%;
+			align-items: start;
+		}
+
+		.topic > summary {
+			position: sticky;
+			top: 6rem;
+			z-index: 1;
+			/* The centered cover spans 60% of the page, then fits the 40% left column. */
+			width: 150%;
+			max-width: none;
+			margin-inline: 0;
+			transform-origin: top left;
+			transform: translateX(33.3333%) scale(1);
+		}
+
+		.topic[open] > summary {
+			transform: translateX(0) scale(0.666667);
+		}
+
+		.projects > article:first-child {
+			padding-top: 0;
+		}
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.topic > summary {
+			transition:
+				transform var(--slide),
+				border-color 160ms;
+		}
+
+		/* Keep the native disclosure visible until the closing slide finishes. */
+		@supports selector(details::details-content) and (transition-behavior: allow-discrete) {
+			.topic::details-content {
+				display: grid;
+				grid-template-rows: 0fr;
+				opacity: 0;
+				transition:
+					grid-template-rows 680ms ease-in-out,
+					content-visibility var(--slide) allow-discrete,
+					opacity 240ms ease-out;
+			}
+
+			.topic[open]::details-content {
+				grid-template-rows: 1fr;
+				opacity: 1;
+				transition-delay: 0s, 0s, 260ms;
+			}
+
+			.projects {
+				min-height: 0;
+				overflow: clip;
+			}
+		}
 	}
 </style>

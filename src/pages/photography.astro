@@ -35,9 +35,9 @@ function imageDescription(filename: string) {
 }
 ---
 
-<PageLayout meta={meta}>
+<PageLayout meta={meta} fixedDark>
 	<div class="mx-auto max-w-[1100px]">
-		<h1 class="title mb-8">Photography</h1>
+		<h1 class="sr-only">Photography</h1>
 		<section class="text-neutral-700 dark:text-neutral-300">
 			<div class="w-full">
 				<div class="flex w-full flex-wrap">
@@ -123,7 +123,6 @@ function imageDescription(filename: string) {
 	document.addEventListener("DOMContentLoaded", () => {
 		const shouldReduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-		// Initialize Fancybox (options object typed to satisfy bind overload)
 		Fancybox.bind("[data-fancybox]", {
 			...(shouldReduceMotion
 				? {
@@ -133,36 +132,25 @@ function imageDescription(filename: string) {
 						zoomEffect: false,
 					}
 				: {}),
-			Toolbar: {
-				display: {
-					left: ["infobar"],
-					middle: [],
-					right: ["close"],
-				},
-			},
-			Thumbs: {
-				autoStart: false,
-			},
-			Image: {
-				zoom: true,
-				wheel: "slide",
-			},
 			Carousel: {
 				...(shouldReduceMotion ? { transition: false } : {}),
-				Navigation: {
-					prevTpl:
-						'<button class="fancybox__nav fancybox__nav--prev" title="Previous"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>',
-					nextTpl:
-						'<button class="fancybox__nav fancybox__nav--next" title="Next"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>',
-				},
+				Toolbar: false,
 			},
-			closeButton: "top",
-			backdrop: "classic",
-		} as never);
+			closeButton: true,
+		});
 	});
 </script>
 
 <style>
+	:global(.fancybox__container) {
+		--fancybox-backdrop-bg: rgb(0 0 0 / 78%);
+	}
+
+	:global(.fancybox__backdrop) {
+		-webkit-backdrop-filter: blur(16px);
+		backdrop-filter: blur(16px);
+	}
+
 	.portfolio-link {
 		cursor: zoom-in;
 	}

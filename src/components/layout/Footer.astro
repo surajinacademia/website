@@ -1,36 +1,115 @@
 ---
-import { menuLinks, siteConfig } from "@/site.config";
+import { Image } from "astro:assets";
+import engine from "@/assets/artwork/computer-difference-engine-1853.jpg";
+import capillaries from "@/assets/artwork/network-02-frog-capillaries.jpg";
+import leaves from "@/assets/artwork/network-05-fittonia-veins.jpg";
+import cells from "@/assets/artwork/network-09-connective-tissue-cells.jpg";
+import { siteConfig } from "@/site.config";
 
 const year = new Date().getFullYear();
+const path = Astro.url.pathname.replace(/\/$/, "");
+const prints: Record<string, ImageMetadata> = {
+	"/research": cells,
+	"/resources": engine,
+	"/photography": leaves,
+};
+const print = path ? (prints[path] ?? capillaries) : null;
 ---
 
-<footer class="mt-auto w-full">
-	<div class="mx-auto max-w-[1100px] border-t border-gray-200 py-12 dark:border-neutral-800">
-		<div class="mx-auto grid grid-cols-1 gap-6 text-center">
-			<nav
-				aria-labelledby="footer_links"
-				class="text-global-text flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm"
+<footer class:list={["relative -mx-5 mt-auto px-5 md:-mx-20 md:px-20", { illustrated: print }]}>
+	<div class="credits mx-auto max-w-[1100px] border-t border-gray-200 py-6 dark:border-neutral-800">
+		<p class="text-global-text text-center text-xs">
+			&copy; {year}
+			{siteConfig.author}. Built with Astro; design based on the
+			<a
+				class="cactus-link"
+				href="https://github.com/JoaoFranco03/photography-portfolio"
+				target="_blank"
+				rel="noopener">Photography Portfolio</a
 			>
-				<p id="footer_links" class="sr-only">More on this site</p>
-				{
-					menuLinks.map((link) => (
-						<a class="hover:text-link transition duration-300 hover:underline" href={link.path}>
-							{link.title}
-						</a>
-					))
-				}
-			</nav>
-			<p class="text-global-text text-center text-xs">
-				&copy; {year}
-				{siteConfig.author}. Built with Astro; design based on the
-				<a
-					class="cactus-link"
-					href="https://github.com/JoaoFranco03/photography-portfolio"
-					target="_blank"
-					rel="noopener">Photography Portfolio</a
-				>
-				template by João Franco.
-			</p>
-		</div>
+			template by João Franco.
+		</p>
 	</div>
+	{
+		print && (
+			<Image
+				class:list={["print", { leaves: print === leaves, cells: print === cells }]}
+				src={print}
+				alt=""
+				width={Math.min(900, print.width)}
+				format="webp"
+			/>
+		)
+	}
 </footer>
+
+<style>
+	@media screen {
+		.illustrated {
+			--print-height: clamp(8rem, 16vw, 16rem);
+			overflow: hidden;
+		}
+
+		.illustrated .credits {
+			display: grid;
+			align-items: center;
+			min-height: calc(var(--print-height) + 1.5rem);
+		}
+
+		.illustrated .credits p {
+			max-width: 40vw;
+			margin-inline: auto;
+			text-wrap: balance;
+		}
+
+		/* Remove the paper color from each scan and let the ink follow the theme. */
+		.print {
+			--ink: grayscale(1) contrast(1.4);
+			position: absolute;
+			right: -3%;
+			bottom: 0;
+			width: min(30%, 30rem);
+			height: var(--print-height);
+			object-fit: cover;
+			object-position: left top;
+			filter: var(--ink);
+			mix-blend-mode: multiply;
+			opacity: 0.65;
+			pointer-events: none;
+		}
+
+		.leaves {
+			--ink: invert(1) contrast(1.3);
+			bottom: -2%;
+			clip-path: inset(2% 0 0 2%);
+		}
+
+		.cells {
+			--ink: grayscale(1) contrast(2.8);
+		}
+
+		:global([data-theme="dark"]) .print {
+			mix-blend-mode: screen;
+			filter: var(--ink) invert(1);
+		}
+	}
+
+	@media screen and (max-width: 48rem) {
+		.illustrated .credits p {
+			max-width: 62%;
+			margin-inline: 0;
+			text-align: left;
+			text-wrap: pretty;
+		}
+
+		.print {
+			width: 36%;
+		}
+	}
+
+	@media print {
+		.print {
+			display: none;
+		}
+	}
+</style>

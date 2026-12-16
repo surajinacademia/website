@@ -1,5 +1,11 @@
 /* Computer Modern Unicode; see OFL.txt for the font license. */
 @font-face {
+	font-family: "CMU Serif";
+	font-display: swap;
+	src: url("/fonts/cmu-serif-regular.woff2") format("woff2");
+}
+
+@font-face {
 	font-family: "CMU Sans Serif";
 	font-style: normal;
 	font-weight: 300 500;

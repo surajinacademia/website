@@ -9,23 +9,36 @@ import type { SiteMeta } from "@/types";
 interface Props {
 	meta: SiteMeta;
 	searchable?: boolean;
+	fixedDark?: boolean;
 }
 
 const {
 	meta: { articleDate, description = siteConfig.description, ogImage, title },
 	searchable = false,
+	fixedDark = false,
 } = Astro.props;
 ---
 
-<html class="scroll-smooth" data-theme="light" id="site-root" lang={siteConfig.lang}>
+<html
+	class="scroll-smooth"
+	data-theme={fixedDark ? "dark" : "light"}
+	id="site-root"
+	lang={siteConfig.lang}
+>
 	<head>
-		<BaseHead articleDate={articleDate} description={description} ogImage={ogImage} title={title} />
+		<BaseHead
+			articleDate={articleDate}
+			description={description}
+			ogImage={ogImage}
+			title={title}
+			fixedDark={fixedDark}
+		/>
 	</head>
 	<body
 		class="animate-fade-in bg-global-bg text-global-text flex min-h-screen w-full flex-col px-5 pt-6 text-base font-normal antialiased transition duration-500 motion-reduce:transition-none md:px-20"
 	>
 		<SkipLink />
-		<Header />
+		<Header fixedDark={fixedDark} />
 		<main class="pb-8" data-pagefind-body={searchable || undefined} id="main">
 			<slot />
 		</main>
