@@ -67,12 +67,6 @@ import PageLayout from "@/layouts/Base.astro";
 					beautiful structures and patterns we observe in living systems.
 				</p>
 				<p class="text-global-text mt-5">
-					My work combines theoretical and computational modeling, including agent-based models,
-					particle-based simulations, and mechanical network simulations, along with some occasional
-					<a class="cactus-link" href="https://www.sahusuraj.com/resources/mcps/">image analysis</a
-					>.
-				</p>
-				<p class="text-global-text mt-5">
 					During my PhD, I’ve studied how chemical cues and mechanical forces govern the formation
 					and remodeling of multicellular networks during early vascular development. I’ve also
 					explored how fibroblasts interact mechanically through the extracellular matrix and how
@@ -86,6 +80,12 @@ import PageLayout from "@/layouts/Base.astro";
 				<p class="text-global-text mt-5">
 					You can read more about these and other projects on my
 					<a class="cactus-link" href="https://www.sahusuraj.com/research/">research page</a>.
+				</p>
+				<p class="text-global-text mt-5">
+					My work combines theoretical and computational modeling, including agent-based models,
+					particle-based simulations, and mechanical network simulations, along with some occasional
+					<a class="cactus-link" href="https://www.sahusuraj.com/resources/mcps/">image analysis</a
+					>.
 				</p>
 
 				<AboutCollage />
@@ -250,7 +250,8 @@ import PageLayout from "@/layouts/Base.astro";
 		width: min(54%, 56rem);
 		height: calc(5.75rem + var(--art-height));
 		object-fit: cover;
-		object-position: center top;
+		object-position: left bottom;
+		opacity: 0.8;
 		mix-blend-mode: multiply;
 		pointer-events: none;
 	}
@@ -300,7 +301,6 @@ import PageLayout from "@/layouts/Base.astro";
 			right: calc(50% - 50cqw);
 			width: min(52cqw, 56rem);
 			height: calc(100% + 5.75rem);
-			object-position: left top;
 		}
 	}
 
