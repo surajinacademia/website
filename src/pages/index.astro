@@ -226,7 +226,7 @@ import PageLayout from "@/layouts/Base.astro";
 		--art-height: clamp(14rem, 23vw, 19rem);
 		display: grid;
 		align-items: center;
-		grid-template-columns: 46% 1fr;
+		grid-template-columns: 1fr 46%;
 		min-height: var(--art-height);
 		margin-top: -2.5rem;
 		border-bottom: 3px double var(--rule);
@@ -246,12 +246,13 @@ import PageLayout from "@/layouts/Base.astro";
 	.vessels {
 		position: absolute;
 		top: 0;
-		right: 0;
+		left: 0;
 		width: min(54%, 56rem);
 		height: calc(5.75rem + var(--art-height));
 		object-fit: cover;
 		object-position: left bottom;
 		opacity: 0.8;
+		mask-image: linear-gradient(to right, black 74%, transparent);
 		mix-blend-mode: multiply;
 		pointer-events: none;
 	}
@@ -286,7 +287,7 @@ import PageLayout from "@/layouts/Base.astro";
 	}
 
 	@media (min-width: 900px) {
-		/* Measure the page without the scrollbar so the artwork reaches the right edge. */
+		/* Measure the page without the scrollbar so the artwork reaches the left edge. */
 		:global(html) {
 			container-type: inline-size;
 		}
@@ -296,10 +297,14 @@ import PageLayout from "@/layouts/Base.astro";
 			padding-block: 2.25rem;
 		}
 
+		.opening > div {
+			grid-column: 2;
+		}
+
 		.vessels {
 			top: -5.75rem;
-			right: calc(50% - 50cqw);
-			width: min(52cqw, 56rem);
+			left: calc(50% - 50cqw);
+			width: min(59cqw, 64rem);
 			height: calc(100% + 5.75rem);
 		}
 	}
@@ -318,7 +323,7 @@ import PageLayout from "@/layouts/Base.astro";
 		}
 
 		.vessels {
-			width: 76%;
+			width: 90%;
 		}
 
 		.biography {
