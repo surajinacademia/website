@@ -10,7 +10,7 @@ interface Props {
 const pathname = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.url.pathname}/`;
 ---
 
-<header class="group bg-global-bg sticky top-0 z-40 mb-10 flex w-full pt-4" id="main-header">
+<header class="group sticky top-0 z-40 mb-10 flex w-full pt-4" id="main-header">
 	<div
 		class="mx-auto flex w-full max-w-[1100px] items-center justify-between gap-2 border-b border-gray-200 pb-4 md:gap-4 lg:gap-6 dark:border-neutral-800"
 	>
@@ -102,16 +102,16 @@ const pathname = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astr
 	@media (prefers-reduced-motion: no-preference) {
 		.header-label {
 			display: inline-block;
-			transition: transform 180ms ease-out;
+			transition: transform 380ms cubic-bezier(0.2, 1.65, 0.4, 1);
 		}
 
 		a:focus-visible .header-label {
-			transform: translateY(-2px);
+			transform: translateY(-3px) scale(1.045);
 		}
 
 		@media (hover: hover) {
 			a:hover .header-label {
-				transform: translateY(-2px);
+				transform: translateY(-3px) scale(1.045);
 			}
 		}
 	}

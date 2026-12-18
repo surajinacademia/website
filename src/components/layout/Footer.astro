@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import engine from "@/assets/artwork/computer-difference-engine-1853.jpg";
+import radial from "@/assets/artwork/Gemini_Generated_Image_97cd7aba.png";
 import capillaries from "@/assets/artwork/network-02-frog-capillaries.jpg";
 import leaves from "@/assets/artwork/network-05-fittonia-veins.jpg";
 import cells from "@/assets/artwork/network-09-connective-tissue-cells.jpg";
@@ -9,44 +10,50 @@ import { siteConfig } from "@/site.config";
 const year = new Date().getFullYear();
 const path = Astro.url.pathname.replace(/\/$/, "");
 const prints: Record<string, ImageMetadata> = {
+	"": capillaries,
 	"/research": cells,
 	"/resources": engine,
+	"/resources/mcps": radial,
+	"/resources/tools": cells,
+	"/resources/how-to": leaves,
+	"/resources/skills": capillaries,
+	"/resources/bag-of-cool-things": radial,
 	"/photography": leaves,
 };
-const print = path ? (prints[path] ?? capillaries) : null;
+const alternatives = [radial, cells, leaves, capillaries, engine];
+const index = Array.from(path).reduce((sum, char) => sum + char.charCodeAt(0), 0);
+const print = prints[path] ?? alternatives[index % alternatives.length] ?? radial;
 ---
 
-<footer class:list={["relative -mx-5 mt-auto px-5 md:-mx-20 md:px-20", { illustrated: print }]}>
+<footer class="illustrated relative -mx-5 mt-auto px-5 md:-mx-20 md:px-20">
 	<div class="credits mx-auto max-w-[1100px] border-t border-gray-200 py-6 dark:border-neutral-800">
 		<p class="text-global-text text-center text-sm">
 			&copy; {year}
-			{siteConfig.author}. Built with Astro; design based on the
+			{siteConfig.author}. Built with Astro. Design inspired by João Franco’s
 			<a
 				class="cactus-link"
 				href="https://github.com/JoaoFranco03/photography-portfolio"
 				target="_blank"
 				rel="noopener">Photography Portfolio</a
-			>
-			template by João Franco.
+			>.
 		</p>
 	</div>
-	{
-		print && (
-			<Image
-				class:list={["print", { leaves: print === leaves, cells: print === cells }]}
-				src={print}
-				alt=""
-				width={Math.min(900, print.width)}
-				format="webp"
-			/>
-		)
-	}
+	<Image
+		class:list={[
+			"print",
+			{ leaves: print === leaves, cells: print === cells, radial: print === radial },
+		]}
+		src={print}
+		alt=""
+		width={Math.min(900, print.width)}
+		format="webp"
+	/>
 </footer>
 
 <style>
 	@media screen {
 		.illustrated {
-			--print-height: clamp(8rem, 16vw, 16rem);
+			--print-height: clamp(12rem, 22vw, 22rem);
 			overflow: hidden;
 		}
 
@@ -57,7 +64,8 @@ const print = path ? (prints[path] ?? capillaries) : null;
 		}
 
 		.illustrated .credits p {
-			max-width: 40vw;
+			position: relative;
+			z-index: 1;
 			margin-inline: auto;
 			text-wrap: balance;
 		}
@@ -68,14 +76,19 @@ const print = path ? (prints[path] ?? capillaries) : null;
 			position: absolute;
 			right: -3%;
 			bottom: 0;
-			width: min(30%, 30rem);
+			width: min(48%, 48rem);
 			height: var(--print-height);
 			object-fit: cover;
 			object-position: left top;
 			filter: var(--ink) url(#ink);
 			mix-blend-mode: multiply;
-			opacity: 0.65;
+			mask-image: linear-gradient(to right, transparent, #0002 55%, black);
 			pointer-events: none;
+		}
+
+		.radial {
+			--ink: grayscale(1);
+			object-position: center 35%;
 		}
 
 		.leaves {
@@ -95,15 +108,10 @@ const print = path ? (prints[path] ?? capillaries) : null;
 	}
 
 	@media screen and (max-width: 48rem) {
-		.illustrated .credits p {
-			max-width: 62%;
-			margin-inline: 0;
-			text-align: left;
-			text-wrap: pretty;
-		}
-
 		.print {
-			width: 36%;
+			mask-image: linear-gradient(to bottom, transparent, #0002 65%, black);
+			width: 72%;
+			height: 42vw;
 		}
 	}
 

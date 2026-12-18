@@ -113,15 +113,15 @@ import PageLayout from "@/layouts/Base.astro";
 
 		<section aria-labelledby="affiliations">
 			<h2 id="affiliations" class="ruled-heading mb-7 text-base font-bold">Affiliations</h2>
-			<div class="mx-auto grid max-w-sm gap-6 lg:max-w-none lg:grid-cols-3">
+			<div class="affiliations">
 				<div class="affiliation">
 					<a
 						href="https://www.ucmerced.edu"
 						target="_blank"
 						rel="noopener"
-						class="flex h-12 w-12 shrink-0 items-center justify-center p-1.5"
+						class="institution-logo merced"
 					>
-						<img src="/icons/ucmerced.webp" alt="UC Merced" class="h-full w-full object-contain" />
+						<img src="/icons/ucmerced.webp" alt="UC Merced" />
 					</a>
 					<p class="font-bold text-balance">
 						<a
@@ -132,13 +132,12 @@ import PageLayout from "@/layouts/Base.astro";
 						>
 					</p>
 					<p class="text-global-text text-sm leading-normal">
-						Graduate Researcher, <a
+						Graduate Researcher<br /><a
 							class="cactus-link"
 							href="http://gopinathanlab.ucmerced.edu"
 							target="_blank"
 							rel="noopener">Gopinathan Group</a
-						>
-						<br />
+						>,
 						<a
 							class="cactus-link"
 							href="https://physics.ucmerced.edu"
@@ -149,13 +148,8 @@ import PageLayout from "@/layouts/Base.astro";
 				</div>
 
 				<div class="affiliation">
-					<a
-						href="https://cemb.upenn.edu"
-						target="_blank"
-						rel="noopener"
-						class="flex h-12 w-12 shrink-0 items-center justify-center p-1.5"
-					>
-						<img src="/icons/cemb.png" alt="CEMB" class="h-full w-full object-contain" />
+					<a href="https://cemb.upenn.edu" target="_blank" rel="noopener" class="institution-logo">
+						<img src="/icons/cemb.png" alt="CEMB" />
 					</a>
 					<p class="font-bold text-balance">
 						<a
@@ -165,7 +159,9 @@ import PageLayout from "@/layouts/Base.astro";
 							rel="noopener">Center for Engineering MechanoBiology</a
 						>
 					</p>
-					<p class="text-global-text text-sm leading-normal">Graduate Researcher, University of Pennsylvania</p>
+					<p class="text-global-text text-sm leading-normal">
+						Graduate Researcher<br />University of Pennsylvania
+					</p>
 				</div>
 
 				<div class="affiliation">
@@ -173,9 +169,9 @@ import PageLayout from "@/layouts/Base.astro";
 						href="https://ccbm.ucmerced.edu"
 						target="_blank"
 						rel="noopener"
-						class="flex h-12 w-12 shrink-0 items-center justify-center p-1.5"
+						class="institution-logo"
 					>
-						<img src="/icons/ccbm.png" alt="CCBM" class="h-full w-full object-contain" />
+						<img src="/icons/ccbm.png" alt="CCBM" />
 					</a>
 					<p class="font-bold text-balance">
 						<a
@@ -185,7 +181,9 @@ import PageLayout from "@/layouts/Base.astro";
 							rel="noopener">Center for Cellular and Biomolecular Machines</a
 						>
 					</p>
-					<p class="text-global-text text-sm leading-normal">Graduate Scholar, University of California, Merced</p>
+					<p class="text-global-text text-sm leading-normal">
+						Graduate Scholar<br />University of California, Merced
+					</p>
 				</div>
 			</div>
 		</section>
@@ -261,12 +259,6 @@ import PageLayout from "@/layouts/Base.astro";
 	:global([data-theme="dark"]) .vessels {
 		filter: url(#paper) invert(1) hue-rotate(180deg);
 		mix-blend-mode: screen;
-	}
-
-	/* Keep navigation legible where it crosses the vessels. */
-	:global(#main-header .header-label) {
-		-webkit-text-stroke: 3px var(--site-background);
-		paint-order: stroke fill;
 	}
 
 	:global(#main-header button > svg) {
@@ -388,30 +380,62 @@ import PageLayout from "@/layouts/Base.astro";
 		letter-spacing: 0.06em;
 	}
 
+	.affiliations {
+		display: grid;
+		max-width: 30rem;
+		margin-inline: auto;
+		gap: 1.75rem 1rem;
+	}
+
 	.affiliation {
 		display: grid;
-		grid-template-columns: 3rem minmax(0, 1fr);
-		gap: 0.25rem 1rem;
+		grid-template-columns: 40% 1fr;
+		gap: 0.25rem 0.875rem;
 		align-items: start;
 		line-height: 1.375;
 	}
 
-	.affiliation img {
-		filter: url(#paper);
+	.institution-logo {
+		position: relative;
+		grid-row: span 2;
+		place-self: center;
+		padding: 0.25rem;
 	}
 
-	.affiliation > a {
-		grid-row: span 2;
+	.institution-logo img {
+		height: clamp(1.75rem, 3.15vw, 2.5rem);
+		width: auto;
+	}
+
+	/* The supplied wordmark has white lettering below the M. */
+	:global([data-theme="light"]) .merced::after {
+		content: "";
+		position: absolute;
+		inset: 0.25rem;
+		mask: url("/icons/ucmerced.webp") center / contain no-repeat;
+		clip-path: inset(77% 0 0 26%);
+		background: #102e50;
+	}
+
+	:global([data-theme="dark"]) .institution-logo:not(.merced) {
+		background: #fffbef;
+	}
+
+	@media (min-width: 23rem) and (max-width: 63.99rem) {
+		.institution-logo img {
+			height: 2.25rem;
+		}
 	}
 
 	@media (min-width: 64rem) {
+		.affiliations {
+			max-width: none;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+
 		.affiliation {
 			grid-row: span 2;
 			grid-template-rows: subgrid;
-		}
-
-		.affiliation > p:first-of-type {
-			max-width: 12rem;
 		}
 	}
 </style>
