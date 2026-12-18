@@ -10,7 +10,10 @@ interface Props {
 const pathname = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.url.pathname}/`;
 ---
 
-<header class="group sticky top-0 z-40 mb-10 flex w-full pt-4" id="main-header">
+<header
+	class="group bg-global-bg sticky top-0 z-40 -mx-5 mb-10 flex px-5 pt-4 md:-mx-20 md:px-20"
+	id="main-header"
+>
 	<div
 		class="mx-auto flex w-full max-w-[1100px] items-center justify-between gap-2 border-b border-gray-200 pb-4 md:gap-4 lg:gap-6 dark:border-neutral-800"
 	>

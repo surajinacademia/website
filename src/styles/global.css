@@ -44,7 +44,8 @@
 	}
 
 	:target {
-		scroll-margin-block: 5ex;
+		/* Keep in-page links below the sticky navigation. */
+		scroll-margin-block: 6rem 5ex;
 	}
 
 	:where(a, button, summary):focus-visible {

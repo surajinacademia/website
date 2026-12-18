@@ -1,0 +1,296 @@
+SUPPLIED ARTWORK
+
+vascular-network.jpg
+Red and blue vascular network
+Supplied by the website owner as Photo 1.jpg. No creator or license was specified.
+
+Gemini_Generated_Image_05aab3d7.png
+Gemini_Generated_Image_a56b69e2.png
+Vintage computer and botanical leaf sheet supplied by the website owner.
+
+Gemini_Generated_Image_8ba99624.png
+Gemini_Generated_Image_652ff2c3.png
+Gemini_Generated_Image_97cd7aba.png
+Gemini_Generated_Image_086ca670.png
+Vascular illustration, anatomical engraving, radial network and butterfly swarm supplied by the website owner for the Research page.
+
+HISTORICAL GRAPHS
+
+playfair-line-graph-1786.jpg
+William Playfair, Exports and Imports to and from Denmark & Norway from 1700 to 1780.
+The Commercial and Political Atlas, 1786. Public domain, via Wikimedia Commons.
+https://commons.wikimedia.org/wiki/File:1786_Playfair_-_12_Exports_and_imports_to_and_from_Denmark_%26_Norway_from_1700_to_1780.jpg
+
+CAPILLARY NETWORKS
+
+hassall-lung-xlix.jpg
+Lung capillaries · 1849
+Arthur Hill Hassall, The Microscopic Anatomy of the Human Body, in Health and Disease, vol. II, plate XLIX. Wellcome Collection.
+Public Domain Mark
+Full scan  https://iiif.wellcomecollection.org/image/b2130791x_0002_0191.jp2/full/full/0/default.jpg
+https://wellcomecollection.org/works/hjuctg2u
+
+vessel-02-intestinal-villus.jpg
+Intestinal villus · 1892
+Charles H. Stowell, The Essentials of Health, plate II.
+No known copyright restrictions · Internet Archive Book Images, via Wikimedia Commons
+https://commons.wikimedia.org/wiki/File:The_essentials_of_health._A_text-book_of_anatomy%2C_physiology%2C_hygiene%2C_alcohol%2C_and_narcotics_%281892%29_%2814799167213%29.jpg
+
+vessel-03-kidney-capillaries.jpg
+Kidney capillaries · 1849
+Arthur Hill Hassall, The Microscopic Anatomy of the Human Body, in Health and Disease, vol. II, plate LIX. Wellcome Collection.
+Public Domain Mark
+Full scan  https://iiif.wellcomecollection.org/image/b2130791x_0002_0231.jp2/full/full/0/default.jpg
+https://wellcomecollection.org/works/hjuctg2u
+
+vessel-04-liver-circulation.jpg
+Liver circulation · 1849
+Arthur Hill Hassall, The Microscopic Anatomy of the Human Body, in Health and Disease, vol. II, plate LVI. Wellcome Collection.
+Public Domain Mark
+Full scan  https://iiif.wellcomecollection.org/image/b2130791x_0002_0219.jp2/full/full/0/default.jpg
+https://wellcomecollection.org/works/hjuctg2u
+
+DEVELOPING VESSELS
+
+vessel-05-chick-embryo.jpg
+Chick embryo · 1849
+Arthur Hill Hassall, The Microscopic Anatomy of the Human Body, in Health and Disease, vol. II, plate X. Wellcome Collection.
+Public Domain Mark
+Full scan  https://iiif.wellcomecollection.org/image/b2130791x_0002_0043.jp2/full/full/0/default.jpg
+https://wellcomecollection.org/works/hjuctg2u
+
+vessel-06-placental-loops.jpg
+Placental vessels · 1849
+Arthur Hill Hassall, The Microscopic Anatomy of the Human Body, in Health and Disease, vol. II, plate LXII. Wellcome Collection.
+Public Domain Mark
+Full scan  https://iiif.wellcomecollection.org/image/b2130791x_0002_0243.jp2/full/full/0/default.jpg
+https://wellcomecollection.org/works/hjuctg2u
+
+vessel-07-capillary-sprout.jpg
+Capillary sprout · 1898
+Philipp Stöhr, Text-book of Histology, p. 117, fig. 61. Wellcome Collection.
+Public Domain Mark
+Full scan  https://iiif.wellcomecollection.org/image/b21506760_0127.jp2/full/full/0/default.jpg
+https://wellcomecollection.org/works/hpquf3tx
+
+vessel-08-developing-vessel-walls.jpg
+Vessel walls · 1849
+Arthur Hill Hassall, The Microscopic Anatomy of the Human Body, in Health and Disease, vol. II, plate XL. Wellcome Collection.
+Public Domain Mark
+Full scan  https://iiif.wellcomecollection.org/image/b2130791x_0002_0155.jp2/full/full/0/default.jpg
+https://wellcomecollection.org/works/hjuctg2u
+
+VESSELS IN TISSUES
+
+vessel-09-digestive-tract.jpg
+Digestive tract · 1849
+Arthur Hill Hassall, The Microscopic Anatomy of the Human Body, in Health and Disease, vol. II, plate LI. Wellcome Collection.
+Public Domain Mark
+Full scan  https://iiif.wellcomecollection.org/image/b2130791x_0002_0199.jp2/full/full/0/default.jpg
+https://wellcomecollection.org/works/hjuctg2u
+
+vessel-10-hand-capillaries.jpg
+Skin of the hand · 1849
+Arthur Hill Hassall, The Microscopic Anatomy of the Human Body, in Health and Disease, vol. II, plate LXIII. Wellcome Collection.
+Public Domain Mark
+Full scan  https://iiif.wellcomecollection.org/image/b2130791x_0002_0247.jp2/full/full/0/default.jpg
+https://wellcomecollection.org/works/hjuctg2u
+
+vessel-11-eye-vessels.jpg
+Vessels of the eye · 1849
+Arthur Hill Hassall, The Microscopic Anatomy of the Human Body, in Health and Disease, vol. II, plate LXVII. Wellcome Collection.
+Public Domain Mark
+Full scan  https://iiif.wellcomecollection.org/image/b2130791x_0002_0259.jp2/full/full/0/default.jpg
+https://wellcomecollection.org/works/hjuctg2u
+
+vessel-12-hepatic-veins.jpg
+Hepatic veins · 1849
+Arthur Hill Hassall, The Microscopic Anatomy of the Human Body, in Health and Disease, vol. II, plate LV. Wellcome Collection.
+Public Domain Mark
+Full scan  https://iiif.wellcomecollection.org/image/b2130791x_0002_0215.jp2/full/full/0/default.jpg
+https://wellcomecollection.org/works/hjuctg2u
+
+BRANCHES ACROSS ORGANS
+
+vessel-13-brain-arteries.jpg
+Arteries of the brain · 1786
+Félix Vicq d’Azyr, Colour illustration of arteries at the base of the brain. Wellcome Collection, L0040605.
+Public Domain Mark
+Full scan  https://iiif.wellcomecollection.org/image/L0040605/full/full/0/default.jpg
+https://wellcomecollection.org/works/arud7kes
+
+vessel-14-retinal-vessels.jpg
+Retinal vessels · 1865
+Charles Bader, The Human Eye in Health and Disease, as Seen with the Ophthalmoscope.
+No known copyright restrictions · Internet Archive Book Images, via Wikimedia Commons
+https://commons.wikimedia.org/wiki/File:The_human_eye_in_health_and_disease_-_as_seen_with_the_ophthalmoscope_%281865%29_%2814781269302%29.jpg
+
+vessel-15-intestinal-arteries.jpg
+Intestinal arteries · 1822
+Jakob Roux, in Friedrich Tiedemann’s Tabulae arteriarum corporis humani, plate XXIII. Wellcome Collection, 579765i.
+Public Domain Mark
+Full scan  https://iiif.wellcomecollection.org/image/V0047797/full/full/0/default.jpg
+https://wellcomecollection.org/works/j7zawv92
+
+vessel-16-stomach-vessels.jpg
+Stomach vessels · 1822
+Jakob Roux, in Friedrich Tiedemann’s Tabulae arteriarum corporis humani, plate XXII. Wellcome Collection, 579764i.
+Public Domain Mark
+Full scan  https://iiif.wellcomecollection.org/image/V0047796/full/full/0/default.jpg
+https://wellcomecollection.org/works/dpa55tne
+
+VESSELS IN BLACK AND WHITE
+
+vessel-17-isolated-vessel-trees.jpg
+Isolated vessel trees · 1568
+The vascular and arterial system of the human brain (II), the pulmonary artery (III), the venal artery (IIII) and the portal system of veins (I). Wellcome Collection, V0007741ER.
+Public Domain Mark
+Full scan  https://iiif.wellcomecollection.org/image/V0007741ER/full/full/0/default.jpg
+https://wellcomecollection.org/works/n7fmx43h
+
+vessel-18-pulmonary-circulation.jpg
+Pulmonary circulation · 1687
+Marcello Malpighi, Opera omnia, London edition. The capillary circulation of the lungs. Wellcome Collection, M0010777.
+Public Domain Mark
+Full scan  https://iiif.wellcomecollection.org/image/M0010777/full/full/0/default.jpg
+https://wellcomecollection.org/works/cv7xrjab
+
+vessel-19-glomerulus.jpg
+Glomerulus · 1892
+Cadiat, in Kirkes’ Hand-book of Physiology, fig. 281.
+No known copyright restrictions · Internet Archive Book Images, via Wikimedia Commons
+https://commons.wikimedia.org/wiki/File:Hand-book_of_physiology_%281892%29_%2814765297805%29.jpg
+
+vessel-20-alveolar-network.jpg
+Alveolar network · 1885
+L. Landois and W. Stirling, A Manual of Human Physiology, fig. 99.
+No known copyright restrictions · Internet Archive Book Images, via Wikimedia Commons
+https://commons.wikimedia.org/wiki/File:A_manual_of_human_physiology%2C_including_histology_and_microscopical_anatomy%2C_with_special_reference_to_the_requirements_of_practical_medicine_%281885%29_%2814758500026%29.jpg
+
+VASCULAR NETWORKS
+
+network-01-liver-lobule.jpg
+Liver lobule · 1913
+Cadiat, in Luigi Luciani’s Human Physiology, fig. 48
+No known copyright restrictions · Internet Archive Book Images, via Wikimedia Commons
+https://commons.wikimedia.org/wiki/File:Human_physiology_%281913%29_%2814593168519%29.jpg
+
+network-02-frog-capillaries.jpg
+Frog foot capillaries · 1856
+William B. Carpenter, The Microscope and Its Revelations, fig. 327
+No known copyright restrictions · Internet Archive Book Images, via Wikimedia Commons
+https://commons.wikimedia.org/wiki/File:The_microscope_and_its_revelations_%281856%29_%2814776099884%29.jpg
+
+network-03-chick-vessel-development.jpg
+Developing blood vessels · 1873
+Francis M. Balfour, The Development of the Blood Vessels of the Chick, pl. XIV. Wellcome Library, London, M0016997
+Public Domain Mark · Wellcome. The Wikimedia Commons copy lists CC BY 4.0. Credit Wellcome Library, London, and indicate any edits.
+https://commons.wikimedia.org/wiki/File:%27The_development_of_the_blood_vessels_of_the_chick%27_Wellcome_M0016997.jpg
+https://creativecommons.org/licenses/by/4.0/
+https://wellcomecollection.org/works/au9tdvrv
+
+network-04-human-arterial-tree.jpg
+Human arterial tree · 1568
+The arterial system of the human body. Engraving, 1568. Wellcome Collection, 26965i
+Public Domain Mark
+https://wellcomecollection.org/works/jqdeefj3
+
+TRANSPORT NETWORKS
+
+network-05-fittonia-veins.jpg
+Fittonia leaf veins · 1900
+John Merle Coulter, Plants, a Text-Book of Botany, fig. 27
+No known copyright restrictions · Internet Archive Book Images, via Wikimedia Commons
+https://commons.wikimedia.org/wiki/File:Plants%3B_a_text-book_of_botany_%281900%29_%2820748495465%29.jpg
+
+network-06-haeckel-mycetozoa.jpg
+Slime mould network · 1904
+Ernst Haeckel, Kunstformen der Natur, pl. 93, Mycetozoa, fig. 3
+Public domain · Wikimedia Commons
+https://commons.wikimedia.org/wiki/File:Haeckel_Mycetozoa.jpg
+
+network-07-leaf-venation.jpg
+Patterns of leaf veins · c. 1850
+Fifteen plant leaves with different types of venation, stalk and autumn colour. Chromolithograph. Wellcome Collection, 28442i
+Public Domain Mark
+https://wellcomecollection.org/works/mnz2tnqy/images?id=g8nukfa9
+
+network-08-capillary-circulation.jpg
+Capillary circulation · 1900
+Jerome Walker, Anatomy, Physiology and Hygiene, fig. 68
+No known copyright restrictions · Internet Archive Book Images, via Wikimedia Commons
+https://commons.wikimedia.org/wiki/File:Anatomy%2C_physiology_and_hygiene_%281900%29_%2814592524089%29.jpg
+
+MULTICELLULAR NETWORKS
+
+network-09-connective-tissue-cells.jpg
+Branched cells in tissue · 1892
+Klein, in Kirkes’ Hand-book of Physiology, fig. 47
+No known copyright restrictions · Internet Archive Book Images, via Wikimedia Commons
+https://commons.wikimedia.org/wiki/File:Hand-book_of_physiology_%281892%29_%2814762772644%29.jpg
+
+network-10-rabbit-omentum.jpg
+Cell boundaries in tissue · 1881
+Carpenter’s Principles of Human Physiology, illustration of the rabbit omentum
+No known copyright restrictions · Internet Archive Book Images, via Wikimedia Commons
+https://commons.wikimedia.org/wiki/File:Carpenter%27s_principles_of_human_physiology_%281881%29_%2814758347496%29.jpg
+
+network-11-cajal-purkinje-neurons.jpg
+Purkinje neurons · c. 1900
+Santiago Ramón y Cajal, Cajal Institute, Madrid
+Public domain in the US · Wikimedia Commons
+https://commons.wikimedia.org/wiki/File:Santiago_Ramon_y_Cajal_nerve_cells_in_the_brain.jpg
+
+network-12-hooke-cork.jpg
+Cork cell walls · 1665
+Robert Hooke, Micrographia, scheme XI, fig. 1
+Public domain · Wikimedia Commons
+https://commons.wikimedia.org/wiki/File:Micrographia_Schem_11.jpg
+
+COMPUTERS
+
+computer-macintosh-1986.png
+Macintosh · 1986
+Jerrold C. Manock, Terrell A. Oyama and Steven P. Jobs
+Computer housing, US D285,687, sheet 1.
+Full sheet extracted from page 2 as a lossless PNG.
+Public domain in the US
+https://patents.google.com/patent/USD285687S/en
+https://commons.wikimedia.org/wiki/File:USD285687_Computer_housing.pdf
+https://patentimages.storage.googleapis.com/cf/9e/9e/37c7f9f9a8f173/USD285687.pdf#page=2
+
+computer-apple-iii-1983.png
+Apple III · 1983
+Steven P. Jobs, Jerrold C. Manock, Dean A. Hovey and David M. Kelley
+Personal computer, US D268,584, sheet 1.
+Full sheet extracted from page 2 as a lossless PNG.
+Public domain in the US
+https://patents.google.com/patent/USD268584S/en
+https://commons.wikimedia.org/wiki/File:Apple_III_patent_USD268584.pdf
+https://upload.wikimedia.org/wikipedia/commons/3/3c/Apple_III_patent_USD268584.pdf#page=2
+
+computer-difference-engine-1853.jpg
+Difference Engine No. 1 · 1853
+After Benjamin Herschel Babbage
+Woodcut showing part of Charles Babbage’s mechanical calculating engine.
+Public Domain Mark
+https://commons.wikimedia.org/wiki/File:Difference_engine_plate_1853.jpg
+https://upload.wikimedia.org/wikipedia/commons/9/9e/Difference_engine_plate_1853.jpg
+
+computer-commodore-pet.svg
+Commodore PET prototype · 2016
+larrymade
+A vector illustration of the rounded 1976–77 prototype.
+Public domain · Openclipart
+https://openclipart.org/detail/260314/commodore-pet-prototype
+https://openclipart.org/share
+https://openclipart.org/download/260314
+
+computer-commodore-64.svg
+Commodore 64 · 2015
+Firkin
+A Commodore 64 connected to a wood-grain television.
+Public domain · Openclipart
+https://openclipart.org/detail/222148/commodore-64-setup
+https://openclipart.org/share
+https://openclipart.org/download/222148

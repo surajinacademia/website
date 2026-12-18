@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import cells from "@/assets/artwork/network-09-connective-tissue-cells.jpg";
 import vascularNetwork from "@/assets/artwork/vascular-network.jpg";
+import darkNetwork from "@/assets/artwork/vascular-network-dark.png";
 import AboutCollage from "@/components/AboutCollage.astro";
 import SocialList from "@/components/SocialList.astro";
 import PageLayout from "@/layouts/Base.astro";
@@ -39,6 +40,14 @@ import PageLayout from "@/layouts/Base.astro";
 				alt="A branching network of red and blue blood vessels"
 				width={vascularNetwork.width}
 				height={vascularNetwork.height}
+				fetchpriority="high"
+			/>
+			<img
+				class="vessels dark-network"
+				src={darkNetwork.src}
+				alt="A branching network of red and blue blood vessels"
+				width={darkNetwork.width}
+				height={darkNetwork.height}
 				fetchpriority="high"
 			/>
 		</header>
@@ -112,78 +121,90 @@ import PageLayout from "@/layouts/Base.astro";
 		</section>
 
 		<section aria-labelledby="affiliations">
-			<h2 id="affiliations" class="ruled-heading mb-7 text-base font-bold">Affiliations</h2>
-			<div class="affiliations">
-				<div class="affiliation">
-					<a
-						href="https://www.ucmerced.edu"
-						target="_blank"
-						rel="noopener"
-						class="institution-logo merced"
-					>
-						<img src="/icons/ucmerced.webp" alt="UC Merced" />
-					</a>
-					<p class="font-bold text-balance">
-						<a
-							class="text-accent-2 hover:text-link transition-colors hover:underline"
-							href="https://www.ucmerced.edu"
-							target="_blank"
-							rel="noopener">University of California, Merced</a
-						>
-					</p>
-					<p class="text-global-text text-sm leading-normal">
-						Graduate Researcher<br /><a
-							class="cactus-link"
-							href="http://gopinathanlab.ucmerced.edu"
-							target="_blank"
-							rel="noopener">Gopinathan Group</a
-						>,
-						<a
-							class="cactus-link"
-							href="https://physics.ucmerced.edu"
-							target="_blank"
-							rel="noopener">Department of Physics</a
-						>
-					</p>
-				</div>
-
-				<div class="affiliation">
-					<a href="https://cemb.upenn.edu" target="_blank" rel="noopener" class="institution-logo">
-						<img src="/icons/cemb.png" alt="CEMB" />
-					</a>
-					<p class="font-bold text-balance">
-						<a
-							class="text-accent-2 hover:text-link transition-colors hover:underline"
-							href="https://cemb.upenn.edu"
-							target="_blank"
-							rel="noopener">Center for Engineering MechanoBiology</a
-						>
-					</p>
-					<p class="text-global-text text-sm leading-normal">
-						Graduate Researcher<br />University of Pennsylvania
-					</p>
-				</div>
-
-				<div class="affiliation">
-					<a
-						href="https://ccbm.ucmerced.edu"
-						target="_blank"
-						rel="noopener"
-						class="institution-logo"
-					>
-						<img src="/icons/ccbm.png" alt="CCBM" />
-					</a>
-					<p class="font-bold text-balance">
-						<a
-							class="text-accent-2 hover:text-link transition-colors hover:underline"
-							href="https://ccbm.ucmerced.edu"
-							target="_blank"
-							rel="noopener">Center for Cellular and Biomolecular Machines</a
-						>
-					</p>
-					<p class="text-global-text text-sm leading-normal">
-						Graduate Scholar<br />University of California, Merced
-					</p>
+			<h2 id="affiliations" class="ruled-heading mb-7 scroll-mt-36 text-base font-bold">
+				Affiliations
+			</h2>
+			<div class="affiliation-picker">
+				<fieldset>
+					<legend class="sr-only">Select an affiliation to see its details</legend>
+					<div class="logo-options">
+						<label>
+							<input
+								type="radio"
+								name="institution"
+								value="ucmerced"
+								aria-controls="ucmerced-details"
+								checked
+							/>
+							<span class="institution-logo merced">
+								<img src="/icons/ucmerced.webp" alt="UC Merced" />
+							</span>
+						</label>
+						<label>
+							<input type="radio" name="institution" value="cemb" aria-controls="cemb-details" />
+							<span class="institution-logo">
+								<img src="/icons/cemb.png" alt="CEMB" />
+							</span>
+						</label>
+						<label>
+							<input type="radio" name="institution" value="ccbm" aria-controls="ccbm-details" />
+							<span class="institution-logo">
+								<img src="/icons/ccbm.png" alt="CCBM" />
+							</span>
+						</label>
+					</div>
+				</fieldset>
+				<div class="institution-details" aria-live="polite">
+					<div id="ucmerced-details">
+						<p class="font-bold text-balance">
+							<a
+								class="text-accent-2 hover:text-link transition-colors hover:underline"
+								href="https://www.ucmerced.edu"
+								target="_blank"
+								rel="noopener">University of California, Merced</a
+							>
+						</p>
+						<p class="text-global-text mt-1 text-sm leading-normal text-pretty">
+							Graduate Researcher<br /><a
+								class="cactus-link"
+								href="http://gopinathanlab.ucmerced.edu"
+								target="_blank"
+								rel="noopener">Gopinathan Group</a
+							>,
+							<a
+								class="cactus-link"
+								href="https://physics.ucmerced.edu"
+								target="_blank"
+								rel="noopener">Department of Physics</a
+							>
+						</p>
+					</div>
+					<div id="cemb-details">
+						<p class="font-bold text-balance">
+							<a
+								class="text-accent-2 hover:text-link transition-colors hover:underline"
+								href="https://cemb.upenn.edu"
+								target="_blank"
+								rel="noopener">Center for Engineering MechanoBiology</a
+							>
+						</p>
+						<p class="text-global-text mt-1 text-sm leading-normal text-pretty">
+							Graduate Researcher<br />University of Pennsylvania
+						</p>
+					</div>
+					<div id="ccbm-details">
+						<p class="font-bold text-balance">
+							<a
+								class="text-accent-2 hover:text-link transition-colors hover:underline"
+								href="https://ccbm.ucmerced.edu"
+								target="_blank"
+								rel="noopener">Center for Cellular and Biomolecular Machines</a
+							>
+						</p>
+						<p class="text-global-text mt-1 text-sm leading-normal text-pretty">
+							Graduate Scholar<br />University of California, Merced
+						</p>
+					</div>
 				</div>
 			</div>
 		</section>
@@ -199,14 +220,6 @@ import PageLayout from "@/layouts/Base.astro";
 	</div>
 </PageLayout>
 
-<script>
-	// Let the vessels show through until the sticky header reaches the top.
-	const header = document.getElementById("main-header");
-	const updateHeader = () => header?.classList.toggle("bg-global-bg", window.scrollY >= 24);
-	updateHeader();
-	window.addEventListener("scroll", updateHeader, { passive: true });
-</script>
-
 <style>
 	@font-face {
 		font-family: "CMU Serif Bold Italic";
@@ -220,8 +233,14 @@ import PageLayout from "@/layouts/Base.astro";
 		--site-heading: var(--site-serif);
 	}
 
+	/* Measure the page without the scrollbar so the artwork reaches the left edge. */
+	:global(html) {
+		container-type: inline-size;
+	}
+
 	.opening {
 		--art-height: clamp(14rem, 23vw, 19rem);
+		position: relative;
 		display: grid;
 		align-items: center;
 		grid-template-columns: 1fr 46%;
@@ -244,25 +263,27 @@ import PageLayout from "@/layouts/Base.astro";
 	.vessels {
 		position: absolute;
 		top: 0;
-		left: 0;
-		width: min(54%, 56rem);
-		height: calc(5.75rem + var(--art-height));
+		left: calc(50% - 50cqw);
+		width: min(59cqw, 64rem);
+		height: 100%;
 		object-fit: cover;
 		object-position: left bottom;
 		opacity: 0.8;
 		filter: url(#paper);
-		mask-image: linear-gradient(to right, black 74%, transparent);
+		mask-image: linear-gradient(to right, black 68%, transparent 92%);
 		mix-blend-mode: multiply;
 		pointer-events: none;
 	}
 
-	:global([data-theme="dark"]) .vessels {
-		filter: url(#paper) invert(1) hue-rotate(180deg);
-		mix-blend-mode: screen;
+	.dark-network,
+	:global([data-theme="dark"]) .vessels:not(.dark-network) {
+		display: none;
 	}
 
-	:global(#main-header button > svg) {
-		filter: drop-shadow(0 0 1px var(--site-background)) drop-shadow(0 0 1px var(--site-background));
+	:global([data-theme="dark"]) .dark-network {
+		display: block;
+		filter: none;
+		mix-blend-mode: normal;
 	}
 
 	.biography {
@@ -280,25 +301,12 @@ import PageLayout from "@/layouts/Base.astro";
 	}
 
 	@media (min-width: 900px) {
-		/* Measure the page without the scrollbar so the artwork reaches the left edge. */
-		:global(html) {
-			container-type: inline-size;
-		}
-
 		.opening {
-			position: relative;
 			padding-block: 2.25rem;
 		}
 
 		.opening > div {
 			grid-column: 2;
-		}
-
-		.vessels {
-			top: -5.75rem;
-			left: calc(50% - 50cqw);
-			width: min(59cqw, 64rem);
-			height: calc(100% + 5.75rem);
 		}
 	}
 
@@ -310,13 +318,14 @@ import PageLayout from "@/layouts/Base.astro";
 		}
 
 		.opening {
-			--art-height: clamp(4rem, 45vw - 5.75rem, 12rem);
+			--art-height: min(45vw, 17.75rem);
 			padding-top: calc(var(--art-height) + 1rem);
 			border-bottom: 0;
 		}
 
 		.vessels {
-			width: 90%;
+			width: 90cqw;
+			height: var(--art-height);
 		}
 
 		.biography {
@@ -380,31 +389,63 @@ import PageLayout from "@/layouts/Base.astro";
 		letter-spacing: 0.06em;
 	}
 
-	.affiliations {
-		display: grid;
-		max-width: 30rem;
+	.affiliation-picker {
+		max-width: 36rem;
 		margin-inline: auto;
-		gap: 1.75rem 1rem;
+		text-align: center;
 	}
 
-	.affiliation {
+	.logo-options {
 		display: grid;
-		grid-template-columns: 40% 1fr;
-		gap: 0.25rem 0.875rem;
-		align-items: start;
-		line-height: 1.375;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		max-width: 30rem;
+		margin-inline: auto;
+		gap: 1rem;
+	}
+
+	.logo-options label {
+		position: relative;
+		display: grid;
+		place-items: center;
+		min-height: 44px;
+		padding-bottom: 0.5rem;
+		border-bottom: 2px solid transparent;
+		cursor: pointer;
+	}
+
+	.logo-options input {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		opacity: 0;
+		cursor: pointer;
+	}
+
+	.logo-options label:hover {
+		border-color: var(--rule);
+	}
+
+	.logo-options label:has(:checked) {
+		border-color: var(--color-link);
+	}
+
+	.logo-options label:has(:focus-visible) {
+		outline: 2px solid var(--color-link);
+		outline-offset: 4px;
 	}
 
 	.institution-logo {
 		position: relative;
-		grid-row: span 2;
-		place-self: center;
+		max-width: 100%;
 		padding: 0.25rem;
+		pointer-events: none;
 	}
 
 	.institution-logo img {
-		height: clamp(1.75rem, 3.15vw, 2.5rem);
+		max-height: 3.25rem;
 		width: auto;
+		height: auto;
 	}
 
 	/* The supplied wordmark has white lettering below the M. */
@@ -418,24 +459,41 @@ import PageLayout from "@/layouts/Base.astro";
 	}
 
 	:global([data-theme="dark"]) .institution-logo:not(.merced) {
-		background: #fffbef;
+		/* Keep the blue and gold wordmarks legible on the black page. */
+		filter: brightness(0.45) invert(1) hue-rotate(180deg);
 	}
 
-	@media (min-width: 23rem) and (max-width: 63.99rem) {
-		.institution-logo img {
-			height: 2.25rem;
-		}
+	.institution-details {
+		display: grid;
+		min-height: 6rem;
+		margin-top: 1.25rem;
+		line-height: 1.45;
 	}
 
-	@media (min-width: 64rem) {
-		.affiliations {
-			max-width: none;
-			grid-template-columns: repeat(3, minmax(0, 1fr));
+	.institution-details .cactus-link {
+		display: inline-block;
+	}
+
+	/* Reserve the tallest description so switching logos keeps the quote in place. */
+	.institution-details > div {
+		grid-area: 1 / 1;
+		visibility: hidden;
+	}
+
+	.affiliation-picker:has([value="ucmerced"]:checked) #ucmerced-details,
+	.affiliation-picker:has([value="cemb"]:checked) #cemb-details,
+	.affiliation-picker:has([value="ccbm"]:checked) #ccbm-details {
+		visibility: visible;
+	}
+
+	@media (max-width: 31rem) {
+		.logo-options {
+			grid-template-columns: 0.7fr 1.25fr 1fr;
+			gap: 0.5rem;
 		}
 
-		.affiliation {
-			grid-row: span 2;
-			grid-template-rows: subgrid;
+		.institution-details {
+			min-height: 7.5rem;
 		}
 	}
 </style>

@@ -29,7 +29,8 @@ const print = prints[path] ?? alternatives[index % alternatives.length] ?? radia
 	<div class="credits mx-auto max-w-[1100px] border-t border-gray-200 py-6 dark:border-neutral-800">
 		<p class="text-global-text text-center text-sm">
 			&copy; {year}
-			{siteConfig.author}. Built with Astro. Design inspired by João Franco’s
+			{siteConfig.author}. Built with Astro.<br />
+			Design inspired by João Franco’s
 			<a
 				class="cactus-link"
 				href="https://github.com/JoaoFranco03/photography-portfolio"
@@ -53,7 +54,8 @@ const print = prints[path] ?? alternatives[index % alternatives.length] ?? radia
 <style>
 	@media screen {
 		.illustrated {
-			--print-height: clamp(12rem, 22vw, 22rem);
+			--print-height: clamp(10rem, 18vw, 20rem);
+			--credits-width: 24rem;
 			overflow: hidden;
 		}
 
@@ -64,8 +66,7 @@ const print = prints[path] ?? alternatives[index % alternatives.length] ?? radia
 		}
 
 		.illustrated .credits p {
-			position: relative;
-			z-index: 1;
+			max-width: var(--credits-width);
 			margin-inline: auto;
 			text-wrap: balance;
 		}
@@ -76,19 +77,18 @@ const print = prints[path] ?? alternatives[index % alternatives.length] ?? radia
 			position: absolute;
 			right: -3%;
 			bottom: 0;
-			width: min(48%, 48rem);
+			/* Use only the space to the right of the centered credits. */
+			width: min(50% - var(--credits-width) / 2, 44rem);
 			height: var(--print-height);
 			object-fit: cover;
 			object-position: left top;
 			filter: var(--ink) url(#ink);
 			mix-blend-mode: multiply;
-			mask-image: linear-gradient(to right, transparent, #0002 55%, black);
 			pointer-events: none;
 		}
 
 		.radial {
 			--ink: grayscale(1);
-			object-position: center 35%;
 		}
 
 		.leaves {
@@ -108,10 +108,18 @@ const print = prints[path] ?? alternatives[index % alternatives.length] ?? radia
 	}
 
 	@media screen and (max-width: 48rem) {
+		.illustrated {
+			--print-height: min(42vw, 14rem);
+			padding-bottom: var(--print-height);
+		}
+
+		.illustrated .credits {
+			min-height: 0;
+			padding-bottom: 1rem;
+		}
+
 		.print {
-			mask-image: linear-gradient(to bottom, transparent, #0002 65%, black);
-			width: 72%;
-			height: 42vw;
+			width: min(82%, 28rem);
 		}
 	}
 
