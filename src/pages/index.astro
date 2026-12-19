@@ -6,6 +6,9 @@ import darkNetwork from "@/assets/artwork/vascular-network-dark.png";
 import AboutCollage from "@/components/AboutCollage.astro";
 import SocialList from "@/components/SocialList.astro";
 import PageLayout from "@/layouts/Base.astro";
+import { menuLinks } from "@/site.config";
+
+const otherPages = menuLinks.filter((link) => link.path !== "/");
 ---
 
 <PageLayout
@@ -119,6 +122,16 @@ import PageLayout from "@/layouts/Base.astro";
 				</a>
 			</h2>
 		</section>
+
+		<nav aria-label="Other pages" class="mb-8 flex flex-wrap justify-center gap-x-5 gap-y-2 text-base">
+			{
+				otherPages.map(({ path, title }) => (
+					<a class="cactus-link py-1" href={path}>
+						{title}
+					</a>
+				))
+			}
+		</nav>
 
 		<section aria-labelledby="affiliations">
 			<h2 id="affiliations" class="ruled-heading mb-7 scroll-mt-36 text-base font-bold">
@@ -379,7 +392,7 @@ import PageLayout from "@/layouts/Base.astro";
 
 	.cv-section {
 		border-top: 3px double var(--rule);
-		padding-block: 2rem;
+		padding-block: 2rem 1rem;
 	}
 
 	#cv {
