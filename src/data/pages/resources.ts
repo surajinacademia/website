@@ -9,7 +9,6 @@ export interface ResourceItem {
 	title: string;
 	description: string;
 	poster?: {
-		image: string;
 		pdf: string;
 		tutorial: string;
 	};
@@ -37,7 +36,6 @@ export const resourcesPage: { categories: ResourceCategory[] } = {
 					description:
 						"Run Cellpose image segmentation, restoration, training, and visualization through an AI assistant.",
 					poster: {
-						image: "/posters/cellpose-mcp.png",
 						pdf: "/posters/cellpose-mcp.pdf",
 						tutorial: cellposeTutorial,
 					},
@@ -47,7 +45,6 @@ export const resourcesPage: { categories: ResourceCategory[] } = {
 					title: "Cytosim MCP",
 					description: "Run Cytosim from your AI app to see how molecular motors move filaments.",
 					poster: {
-						image: "/posters/cytosim-mcp.png",
 						pdf: "/posters/cytosim-mcp.pdf",
 						tutorial: cytosimTutorial,
 					},
@@ -58,7 +55,6 @@ export const resourcesPage: { categories: ResourceCategory[] } = {
 					description:
 						"Connect an AI assistant to Fiji for image processing, macros, scripts, and results tables.",
 					poster: {
-						image: "/posters/fiji-mcp.png",
 						pdf: "/posters/fiji-mcp.pdf",
 						tutorial: fijiTutorial,
 					},
@@ -69,7 +65,6 @@ export const resourcesPage: { categories: ResourceCategory[] } = {
 					description:
 						"Measure 3D matrix displacement and traction forces with saenopy through an AI assistant.",
 					poster: {
-						image: "/posters/saenopy-mcp.png",
 						pdf: "/posters/saenopy-mcp.pdf",
 						tutorial: saenopyTutorial,
 					},
